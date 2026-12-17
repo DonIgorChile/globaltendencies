@@ -1,355 +1,722 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="pt">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Radar diario de riesgos globales en 1 minuto: geopolítica, salud global y logística/energía, con impacto en América Latina. PT · ES · EN · 中文.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Tendencies</title>
+<meta name="description" content="Radar de riscos globais em um globo 3D: conflitos, saúde, tremores, tempestades, energia e as rotas China–América Latina. PT · ES · EN · 中文.">
 <link rel="canonical" href="https://globaltendencies.app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Global Tendencies · Radar diario de riesgos">
-<meta property="og:description" content="Geopolítica, salud global y logística en 1 minuto, con impacto en LATAM.">
+<meta property="og:title" content="Global Tendencies · Radar global de riscos">
+<meta property="og:description" content="Conflitos, saúde, tremores, energia e rotas China–América Latina, num só planeta vivo.">
 <meta property="og:url" content="https://globaltendencies.app/">
 <meta property="og:image" content="https://globaltendencies.app/icons/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<title>Global Tendencies</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon_180.png">
 <link rel="icon" href="icons/icon_32.png">
-<meta name="theme-color" content="#08131F">
+<meta name="theme-color" content="#030814">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Global Tendencies">
-<link rel="stylesheet" href="fonts/fonts.css">
-<style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: nautical-chart bulletin. Masthead, risk strip, three radar sections in a single reading column. */
-:root{
-  --paper:#0A1424; --surface:#111F36; --ink:#E6ECF4; --muted:#93A4BC; --rule:#22344F;
-  --accent:#4FB3B5; --accent-ink:#0A1424;
-  --r1:#5BBF83; --r2:#E2A847; --r3:#F07A5A; --r4:#F0627A;
-  --display:"Archivo","Arial Narrow",Arial,sans-serif;
-  --body:"Source Serif 4",Georgia,"PingFang SC","Noto Serif SC",serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-  color-scheme:dark;
-}
-html{background:var(--paper)}
-.mast{background:linear-gradient(180deg,#0E1C33 0%,var(--paper) 100%)}
-
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
-.wrap{max-width:860px;margin:0 auto}
-a{color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-
-/* Masthead */
-.mast{display:flex;flex-direction:column;gap:14px;padding-block:28px 18px;border-bottom:3px double var(--rule)}
-.mast-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.brand{font-family:var(--display);font-stretch:78%;font-weight:800;font-size:clamp(2.2rem,7vw,3.6rem);line-height:.92;letter-spacing:-.01em;margin:0;text-transform:uppercase}
-.brand span{color:#3FB6F0}
-.brandrow{display:flex;align-items:center;gap:12px}
-.logo{width:clamp(44px,10vw,64px);height:auto;flex:none}
-.tagline{font-family:var(--display);font-stretch:90%;font-weight:500;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
-.langs{display:flex;gap:4px;border:1px solid var(--rule);border-radius:999px;padding:3px;background:var(--surface)}
-.langs button{font:600 .78rem var(--mono);border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:999px;cursor:pointer}
-.langs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.meta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-family:var(--mono);font-size:.78rem;color:var(--muted)}
-.meta strong{color:var(--ink);font-weight:600}
-.meta select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:4px 6px}
-
-/* Risk strip */
-.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-block:20px 6px}
-.gauge{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:12px}
-.gauge:hover{border-color:var(--accent)}
-.g-name{font-family:var(--display);font-stretch:85%;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
-.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
-.bars i{height:6px;border-radius:2px;background:var(--rule)}
-.g-level{font-family:var(--mono);font-size:.74rem;color:var(--muted)}
-@media (max-width:520px){.strip{grid-template-columns:1fr}}
-
-/* Radar sections */
-.radar{padding-block:30px 8px;border-bottom:1px solid var(--rule)}
-.r-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px}
-.r-kicker{font-family:var(--display);font-stretch:85%;font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.chip{font:600 .72rem var(--mono);padding:3px 8px;border-radius:4px;color:var(--paper);background:var(--lv)}
-h2{font-family:var(--display);font-stretch:88%;font-weight:700;font-size:clamp(1.35rem,4vw,1.85rem);line-height:1.15;margin:0 0 14px;text-wrap:balance}
-ul.facts{margin:0 0 18px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
-ul.facts li{padding-left:22px;position:relative;max-width:68ch}
-ul.facts li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border:2px solid var(--accent);transform:rotate(45deg)}
-.horizons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
-.h{border-top:2px solid var(--ink);padding-top:8px}
-.h-label{font-family:var(--display);font-stretch:85%;font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px}
-.h p{margin:0;font-size:.95rem}
-@media (max-width:600px){.horizons{grid-template-columns:1fr}}
-.action{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:6px;padding:12px 14px;margin-bottom:14px}
-.action p{margin:0;font-size:.95rem}
-.sectors{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
-.sectors .lbl{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-right:4px}
-.sectors span.s{font-family:var(--mono);font-size:.74rem;border:1px solid var(--rule);border-radius:999px;padding:2px 9px}
-details{font-size:.86rem;margin-bottom:10px}
-summary{cursor:pointer;font-family:var(--mono);font-size:.76rem;color:var(--muted)}
-details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
-details a{word-break:break-word}
-
-.gt-what{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin:18px 0 6px;padding:16px 18px;border:1px solid var(--rule);border-left:3px solid #F2C15B;border-radius:12px;background:linear-gradient(90deg,rgba(242,193,91,.08),rgba(17,31,54,.6))}
-.gt-what .k{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#F2C15B;margin:0 0 4px}
-.gt-what p{margin:0}
-.gt-what .t{max-width:60ch}
-.gt-what a.go{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:10px;background:#F2C15B;color:#0A1424;font:700 14px var(--display);text-decoration:none;white-space:nowrap}
-.r-cta{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--rule);font-size:.95rem}
-.r-cta a{color:#F2C15B;font-weight:600;text-decoration:none}
-.r-cta a:hover{text-decoration:underline}
-footer{padding-top:24px;display:flex;flex-direction:column;gap:10px;font-size:.86rem;color:var(--muted)}
-.sig{font-family:var(--display);font-stretch:90%;color:var(--ink)}
-.sig b{font-weight:700}
-.status{padding:40px 0;color:var(--muted);font-family:var(--mono);font-size:.85rem}
-.num{font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:no-preference){.radar{animation:rise .5s ease both}.radar:nth-child(2){animation-delay:.06s}.radar:nth-child(3){animation-delay:.12s}}
-
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.btn{font:700 .86rem var(--display);font-stretch:90%;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:9px 14px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
-.help{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;margin-top:10px;font-size:.92rem}
-.help p{margin:4px 0}
-.vid{display:inline-flex;margin:0 0 14px}
-.gloss{padding-block:26px 6px}
-.gloss h3{font-family:var(--display);font-stretch:85%;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
-.gloss dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:.92rem}
-.gloss dt{font-family:var(--mono);font-weight:600}
-.gloss dd{margin:0;color:var(--ink)}
-.yt{margin:6px 0 16px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.yt iframe{width:min(100%,340px);aspect-ratio:9/16;height:auto;border:1px solid var(--rule);border-radius:12px;background:#000}
-.yt-cap{display:flex;flex-wrap:wrap;gap:8px}
-@keyframes rise{from{transform:translateY(6px)}to{transform:none}}
+:root{color-scheme:dark;--bg:#030814;--ink:#e8f1ff;--dim:#8ea6c8;--neon:#3fb6f0;--blue:#3d8bff;--hot:#ff4d6d;--gold:#ffc94d;--glass:rgba(6,16,38,.7);--line:rgba(110,170,255,.22)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:300;margin:0;line-height:1.05}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+a{color:var(--neon)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <header class="mast">
-    <div class="mast-top">
-      <div>
-        <div class="brandrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="logo" aria-hidden="true"><defs><linearGradient id="gtg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#6AD8F4"/><stop offset="1" stop-color="#168AF0"/></linearGradient> <mask id="gtm" maskUnits="userSpaceOnUse" x="-255" y="-260" width="1160" height="1160"><rect x="-255" y="-260" width="1160" height="1160" fill="#fff"/> <polygon points="325,288.92857142857144 905,288.92857142857144 811.428929408346,4.109359691284283" fill="#000"/> <rect x="14.285714285714285" y="252.67857142857142" width="207.14285714285714" height="129.46428571428572" fill="#000"/></mask> <clipPath id="gtc"><circle cx="325" cy="320" r="290"/></clipPath></defs> <g fill="url(#gtg)"> <circle cx="325" cy="320" r="230.44642857142856" fill="none" stroke="url(#gtg)" stroke-width="119.10714285714286" mask="url(#gtm)"/> <rect x="319.82142857142856" y="288.92857142857144" width="300.35714285714283" height="98.39285714285715" clip-path="url(#gtc)"/> <rect x="29.82142857142857" y="288.92857142857144" width="108.75000000000001" height="46.60714285714286"/> </g></svg><h1 class="brand">Global <span>Tendencies</span></h1></div>
-        <p class="tagline" id="tagline">Inteligência de risco diária · Corredor China–América Latina</p>
-      </div>
-      <div class="langs" role="group" aria-label="Language">
-        <button type="button" id="l-pt" data-l="pt">PT</button>
-        <button type="button" id="l-es" data-l="es">ES</button>
-        <button type="button" id="l-en" data-l="en">EN</button>
-        <button type="button" id="l-zh" data-l="zh">中文</button>
-      </div>
-    </div>
-    <div class="meta">
-      <span id="m-ed"></span>
-      <label><span id="m-arch">Arquivo</span> <select id="pick"></select></label>
-      <span id="m-tz">Santiago · UTC−3</span>
-    </div>
-    <div class="tools">
-      <button type="button" class="btn" id="b-inst"></button>
-      <button type="button" class="btn ghost" id="b-share"></button>
-    </div>
-    <div class="help" id="help" hidden></div>
-  </header>
+<style>
+#intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;background:#020611;transition:opacity 1.1s ease,visibility 1.1s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro video,#intro .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#intro::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(2,6,17,.15),rgba(2,6,17,.85) 75%),linear-gradient(transparent 60%,#020611)}
+.ibox{position:relative;z-index:2;text-align:center;padding:24px;max-width:860px}
+.brand{font:600 13px Sora,sans-serif;letter-spacing:.32em;color:var(--neon);text-shadow:0 0 18px rgba(63,182,240,.6)}
+.ibox h1{font-size:clamp(44px,8vw,96px);margin:18px 0 14px;text-shadow:0 0 40px rgba(61,139,255,.55)}
+.ibox p{font-size:clamp(16px,2vw,19px);color:#c9dbf6;margin:0 auto 30px;max-width:620px}
+.go{border:1px solid var(--neon);background:rgba(63,182,240,.1);padding:15px 34px;border-radius:40px;font:500 16px Sora,sans-serif;box-shadow:0 0 30px rgba(63,182,240,.35),inset 0 0 20px rgba(63,182,240,.15);transition:.3s}
+.go:hover{background:rgba(63,182,240,.22);box-shadow:0 0 50px rgba(63,182,240,.6)}
+.langs{display:flex;gap:6px;justify-content:center;margin-top:26px}
+.langs button,.lg button{background:none;border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:13px;color:var(--dim);min-height:34px}
+.langs button.on,.lg button.on{color:var(--ink);border-color:var(--neon)}
+</style>
+<section id="intro">
+  <img class="poster" src="g/intro.jpg" alt="">
+  <video id="vid" src="g/intro.mp4" poster="g/intro.jpg" autoplay muted loop playsinline></video>
+  <div class="ibox">
+    <h1 class="logo"><img src="g/gt-logo.png" alt="Global Tendencies"></h1>
+    <p data-i="tag">Tremores, tempestades, surtos, energia e as rotas entre a China e a América Latina, num só planeta vivo. Escolha o que quer ver e explore.</p>
+    <button class="go" id="enter" data-i="enter">Entrar no planeta</button>
+    <div class="langs" id="langs1"></div>
+  </div>
+</section>
 
-  <nav class="strip" id="strip" aria-label="Risk levels"></nav>
-  <aside class="gt-what" id="what"></aside>
-  <main id="main"><p class="status" id="status">…</p></main>
+<style>
+#globe{position:fixed;inset:0}
+#scan{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(2,6,17,.75));z-index:1}
+#breath{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(63,182,240,.0) 22%,rgba(63,182,240,.16) 34%,rgba(61,139,255,.07) 44%,transparent 58%);mix-blend-mode:screen;transition:opacity 2s}
+#breath.on{opacity:1;animation:breathe 10s ease-in-out infinite}
+#breath.on.beat::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 30%,rgba(255,77,109,.10) 40%,transparent 56%);animation:thump .9s ease-out}
+@keyframes thump{0%{opacity:0;transform:scale(.97)}12%{opacity:1}30%{opacity:.4}40%{opacity:.8}100%{opacity:0;transform:scale(1.04)}}
+@keyframes breathe{0%,100%{transform:scale(.94);filter:brightness(.6)}50%{transform:scale(1.06);filter:brightness(1.4)}}
+.top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 18px;background:linear-gradient(rgba(3,8,20,.9),transparent)}
+.top .brand{font-size:11px}
+.top h2{font-size:20px;flex:1}
+.top h2.logo img{height:26px;width:auto;display:block;filter:drop-shadow(0 0 14px rgba(56,182,255,.35))}
+.ibox h1.logo img{width:min(78vw,620px);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 0 28px rgba(56,182,255,.45))}
+.lg{display:flex;gap:4px}
+.help{width:36px;height:36px;border-radius:50%;border:1px solid var(--neon);background:rgba(63,182,240,.1);font:600 16px Sora,sans-serif;flex:none}
+.badge{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:20px;padding:4px 10px;white-space:nowrap}
+.badge i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:6px;vertical-align:1px;box-shadow:0 0 8px var(--gold)}
+.badge.live i{background:var(--neon);box-shadow:0 0 8px var(--neon);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(max-width:760px){.top h2.logo img{height:14px}.top h2.logo{min-width:0}.top h2{font-size:16px}.top .brand,.badge{display:none}.lg button{padding:5px 8px}}
+</style>
+<div id="globe"></div>
+<div id="scan"></div>
+<div id="breath"></div>
+<header class="top">
+  <h2 class="logo"><img src="g/gt-logo.png" alt="Global Tendencies"></h2>
+  <span class="badge" id="badge"><i></i><span id="srcTxt">…</span></span>
+  <div class="lg" id="langs2"></div>
+  <button class="help" id="bHelp" aria-label="?">?</button>
+</header>
 
-  <footer>
-    <p class="sig"><b>Igor Gonçalves</b> · Independent Logistics Consultant · Santiago, Chile</p>
-    <p id="pdfl"></p>
-    <p id="disc"></p>
-    <p><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · © 2026 Igor Gonçalves</p>
-  </footer>
-</div>
+<style>
+.side{position:fixed;left:16px;top:66px;bottom:92px;z-index:5;width:288px;display:flex;flex-direction:column;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.side h3{font-size:17px;padding:14px 16px 2px}
+.side .sub{font-size:12.5px;color:var(--dim);padding:0 16px 10px;border-bottom:1px solid var(--line)}
+.side .body{overflow:auto;flex:1;padding:6px 8px 10px}
+.grp{font:600 11.5px Inter,sans-serif;color:var(--dim);padding:12px 8px 4px;letter-spacing:.04em}
+.ly{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:12px;padding:9px 10px;min-height:48px;transition:.2s}
+.ly:hover{background:rgba(61,139,255,.1)}
+.ly .dot{width:12px;height:12px;border-radius:50%;box-shadow:0 0 10px currentColor;background:currentColor;transition:.2s}
+.ly .nm{font-size:14px;font-weight:500}
+.ly .ds{display:block;font-size:12px;color:var(--dim);line-height:1.35}
+.ly .ct{font:400 13px Sora,sans-serif;color:var(--dim);text-align:right}
+.ly .sw{display:block;width:30px;height:17px;border-radius:10px;background:rgba(255,255,255,.12);position:relative;margin-top:4px;margin-left:auto;transition:.2s}
+.ly .sw::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#cfe0ff;transition:.2s}
+.ly.on{border-color:var(--line);background:rgba(61,139,255,.07)}
+.ly.on .sw{background:var(--neon)}
+.ly.on .sw::after{left:15px;background:#03140b}
+.ly:not(.on) .dot{opacity:.3;box-shadow:none}
+.ly.soon{opacity:.62;cursor:default}
+.ly .tag{font-size:10.5px;border:1px solid var(--line);border-radius:10px;padding:1px 7px;color:var(--gold);white-space:nowrap}
+.srcs{font-size:11px;color:var(--dim);padding:10px 16px 12px;border-top:1px solid var(--line);line-height:1.45}
+@media(max-width:1000px){.side{display:none;left:8px;right:8px;width:auto;top:60px;bottom:84px;z-index:25}.side.open{display:flex}}
+</style>
+<aside class="side" id="side">
+  <h3 data-i="explore">Explorar o planeta</h3>
+  <div class="sub" data-i="exploreSub">Ligue e desligue os temas. Clique no nome para voar até lá.</div>
+  <div class="body" id="layers"></div>
+  <div class="srcs"><span data-i="srcs">Fontes: USGS, NASA EONET, OMS, IRC, ACLED, JMIC, WRI Global Power Plant Database, Natural Earth. Rotas marítimas ilustrativas.</span> <span id="asof"></span></div>
+</aside>
 
+<style>
+.feed{position:fixed;right:16px;top:66px;bottom:92px;z-index:5;width:300px;display:flex;flex-direction:column;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.feed h3{font-size:17px;padding:14px 16px 2px}
+.feed .sub{font-size:12.5px;color:var(--dim);padding:0 16px 10px;border-bottom:1px solid var(--line)}
+.feed ol{list-style:none;margin:0;padding:6px;overflow:auto;flex:1}
+.feed li button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:8px;min-height:48px}
+.feed li button:hover{background:rgba(61,139,255,.12)}
+.feed .mg{font:600 13px Sora,sans-serif;text-align:center;border-radius:8px;padding:6px 0}
+.feed small{display:block;color:var(--dim);font-size:12px}
+.feed .pl{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+@media(max-width:1300px){.feed{display:none}.feed.open{display:flex;z-index:25}}
+@media(max-width:1000px){.feed.open{left:8px;right:8px;width:auto;top:60px;bottom:84px}}
+</style>
+<aside class="feed" id="feed">
+  <h3 data-i="feedT">Acontecendo agora</h3>
+  <div class="sub" data-i="feedSub">Os eventos mais recentes dos temas ligados. Clique para ir até lá.</div>
+  <ol id="list"></ol>
+</aside>
+
+<style>
+.dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;display:flex;gap:6px;padding:7px;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:40px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
+.dock button{flex:none;border:1px solid transparent;background:rgba(255,255,255,.04);border-radius:30px;padding:10px 15px;min-height:44px;white-space:nowrap;font-size:14px;transition:.25s}
+.dock button:hover{border-color:var(--line)}
+.dock button.on{border-color:var(--neon);background:rgba(63,182,240,.14);box-shadow:0 0 18px rgba(63,182,240,.3)}
+.dock .m1,.dock .m2{display:none}
+@media(max-width:1000px){.dock .m1{display:block}}
+@media(max-width:1300px){.dock .m2{display:block}}
+@media(max-width:760px){.dock{bottom:8px}.dock button{padding:9px 12px;font-size:13px}}
+.clock{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:6;font:300 28px Sora,sans-serif;color:var(--neon);text-shadow:0 0 20px rgba(63,182,240,.6);display:none;text-align:center;width:min(420px,90vw)}
+.clock small{display:block;font:12px Inter,sans-serif;color:var(--dim)}
+.clock.on{display:block}
+.bar{height:3px;background:rgba(255,255,255,.1);border-radius:3px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--neon);box-shadow:0 0 10px var(--neon)}
+@media(max-width:760px){.clock{font-size:20px;top:60px}}
+</style>
+<div class="clock" id="clock"><span id="clockT"></span><small data-i="replayL">replay dos últimos 7 dias</small><div class="bar"><i id="barI"></i></div></div>
+<nav class="dock">
+  <button id="bShorts" class="vid" data-i="shorts">▶ Versão com vídeos curtos</button>
+  <button id="bSide" class="m1" data-i="layersB">Temas</button>
+  <button id="bDive" data-i="dive">Mergulhar na América Latina</button>
+  <button id="bWorld" data-i="world">Visão global</button>
+  <button id="bReplay" data-i="replay">Replay 7 dias</button>
+  <button id="bSound" data-i="sound">Coração da Terra</button>
+  <button id="bShot" data-i="shot">Capturar</button>
+  <button id="bRec" data-i="rec">Gravar 15 s</button>
+  <button id="bFeed" class="m2" data-i="feedB">Agora</button>
+</nav>
+
+<style>
+.card{position:fixed;z-index:40;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);width:min(460px,calc(100vw - 24px));max-height:84vh;overflow:auto;background:rgba(5,14,34,.96);border:1px solid var(--neon);border-radius:18px;padding:22px;box-shadow:0 0 60px rgba(63,182,240,.25);opacity:0;visibility:hidden;transition:.3s}
+.card.on{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.card.cside{left:auto;right:16px;top:72px;width:380px;max-height:calc(100vh - 170px);transform:translateX(24px)}
+.card.cside.on{transform:none}
+.dock button.vid{border-color:#3fb6f0;color:#fff;background:linear-gradient(90deg,rgba(63,182,240,.28),rgba(63,182,240,.12));font-weight:600}
+body.carded #feed{opacity:0;pointer-events:none}
+.card .alerts{display:grid;gap:8px;margin-bottom:14px}
+.card .al{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:10px;padding:9px 11px;cursor:pointer;background:rgba(255,255,255,.02)}
+.card .al:hover{background:rgba(255,255,255,.05)}
+.card .alh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:3px}
+.card .tag{font:600 11px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--c)}
+.card .src{font-size:11px;color:var(--dim);white-space:nowrap}
+.card .aln{font-size:14px;margin-bottom:2px}
+.card .ald{font-size:12.5px;color:#c9dbf6;line-height:1.4}
+.card .ald a{color:#3fb6f0}
+.card .all{font-size:11.5px;color:var(--dim);margin-top:4px}
+.blink{transform:translate(-50%,-50%);pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px}
+.blink i{display:block;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 0 10px 3px var(--c),0 0 34px 12px var(--c);animation:bl 1s ease-in-out infinite}
+.blink b{font:600 11px Inter,sans-serif;color:#fff;background:rgba(3,8,20,.8);border:1px solid var(--c);border-radius:8px;padding:1px 6px;white-space:nowrap}
+.blink.me i{width:12px;height:12px;background:var(--c);animation-duration:1.6s}
+@keyframes bl{0%,100%{opacity:1;transform:scale(1.15)}50%{opacity:.2;transform:scale(.55)}}
+.card.cside li.gol{cursor:pointer}.card.cside li.gol:hover span:first-child{text-decoration:underline}
+@media(max-width:760px){.card.cside{left:8px;right:8px;width:auto;top:auto;bottom:78px;max-height:44vh;padding:16px;transform:translateY(24px)}.card.cside.on{transform:none}.card.cside h3{font-size:19px}.card.cside .kp b{font-size:22px}}
+.card h3{font-size:24px;margin-bottom:4px}
+.card .co{color:var(--dim);font-size:13px;margin-bottom:14px}
+.card ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:4px}
+.card li{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px solid var(--line);padding:6px 0}
+.card li span:last-child{color:var(--dim);white-space:nowrap}
+.card .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.card .kp div{border:1px solid var(--line);border-radius:12px;padding:10px}
+.card .kp b{display:block;font:300 28px Sora,sans-serif}
+.card .kp span{font-size:12px;color:var(--dim)}
+.card .row{display:flex;gap:8px;flex-wrap:wrap}
+.card .row button,.card .row a{border:1px solid var(--line);background:none;border-radius:24px;padding:9px 16px;min-height:44px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.card img{width:100%;border-radius:10px;border:1px solid var(--line);margin-bottom:12px}
+.steps{display:grid;gap:12px;margin:6px 0 18px}
+.steps div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+.steps svg{width:44px;height:44px}
+.steps b{display:block;font-weight:600}
+.steps span{font-size:13.5px;color:var(--dim)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:45;background:rgba(5,14,34,.96);border:1px solid var(--line);border-radius:20px;padding:10px 16px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+</style>
+<div class="card" id="card" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.34.4/dist/globe.gl.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script>
-const ADD={"pt": {"inst": "Adicionar à tela inicial", "share": "Compartilhar", "vid": "Ver o vídeo (1 min)", "gl": "Glossário", "copied": "Link copiado", "hi": "<p><b>iPhone/iPad (Safari):</b> toque em Compartilhar (quadrado com seta) › <b>Adicionar à Tela de Início</b>.</p><p><b>Android (Chrome):</b> menu ⋮ › <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p><p><b>Computador (Chrome/Edge):</b> ícone de instalar na barra de endereço, ou menu › <b>Instalar Global Tendencies</b>.</p><p>Depois é só tocar no ícone: o radar do dia abre já atualizado.</p>", "msg": "Radar diário de riscos em 1 minuto — Global Tendencies"}, "es": {"inst": "Agregar a la pantalla de inicio", "share": "Compartir", "vid": "Ver el video (1 min)", "gl": "Glosario", "copied": "Enlace copiado", "hi": "<p><b>iPhone/iPad (Safari):</b> toque Compartir (cuadrado con flecha) › <b>Agregar a inicio</b>.</p><p><b>Android (Chrome):</b> menú ⋮ › <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</p><p><b>Computador (Chrome/Edge):</b> ícono de instalar en la barra de direcciones, o menú › <b>Instalar Global Tendencies</b>.</p><p>Luego basta tocar el ícono: el radar del día se abre ya actualizado.</p>", "msg": "Radar diario de riesgos en 1 minuto — Global Tendencies"}, "en": {"inst": "Add to home screen", "share": "Share", "vid": "Watch the video (1 min)", "gl": "Glossary", "copied": "Link copied", "hi": "<p><b>iPhone/iPad (Safari):</b> tap Share (square with arrow) › <b>Add to Home Screen</b>.</p><p><b>Android (Chrome):</b> menu ⋮ › <b>Install app</b> or <b>Add to Home screen</b>.</p><p><b>Computer (Chrome/Edge):</b> install icon in the address bar, or menu › <b>Install Global Tendencies</b>.</p><p>Then just tap the icon: today's radar opens already updated.</p>", "msg": "Daily risk radar in 1 minute — Global Tendencies"}, "zh": {"inst": "添加到主屏幕", "share": "分享", "vid": "观看视频（1分钟）", "gl": "术语表", "copied": "链接已复制", "hi": "<p><b>iPhone/iPad（Safari）：</b>点击分享 › <b>添加到主屏幕</b>。</p><p><b>安卓（Chrome）：</b>菜单 ⋮ › <b>安装应用</b>。</p><p><b>电脑（Chrome/Edge）：</b>地址栏中的安装图标。</p><p>之后点击图标即可查看当天最新雷达。</p>", "msg": "每日一分钟风险雷达 — Global Tendencies"}};
-const GL={"Brent": ["petróleo de referência internacional (Mar do Norte)", "petróleo de referencia internacional (Mar del Norte)", "international benchmark crude oil (North Sea)", "国际基准原油（北海）"], "WTI": ["petróleo de referência dos EUA", "petróleo de referencia de EE.UU.", "US benchmark crude oil", "美国基准原油"], "BAF": ["taxa extra cobrada no frete pelo custo do combustível do navio", "recargo en el flete por el costo del combustible del buque", "fuel surcharge added to sea freight", "燃油附加费"], "GRI": ["aumento geral de tarifa anunciado pelas navieras", "alza general de tarifa anunciada por las navieras", "general rate increase announced by shipping lines", "船公司宣布的整体涨价"], "TEU": ["contêiner de 20 pés (medida padrão)", "contenedor de 20 pies (medida estándar)", "20-foot container (standard unit)", "20英尺标准集装箱"], "FEU": ["contêiner de 40 pés", "contenedor de 40 pies", "40-foot container", "40英尺集装箱"], "WCI": ["índice Drewry de preço do frete de contêiner", "índice Drewry del precio del flete de contenedores", "Drewry index of container freight prices", "德鲁里集装箱运价指数"], "VLSFO": ["combustível de navio com baixo enxofre", "combustible de buque con bajo azufre", "very-low-sulphur ship fuel", "低硫船用燃料"], "MGO": ["diesel marítimo", "diésel marino", "marine gasoil", "船用柴油"], "UKMTO": ["centro britânico que registra ataques a navios", "centro británico que registra ataques a buques", "UK centre that logs attacks on ships", "英国海事贸易行动办公室"], "OMS": ["Organização Mundial da Saúde", "Organización Mundial de la Salud", "World Health Organization (WHO)", "世界卫生组织"], "OPS": ["Organização Pan-Americana da Saúde", "Organización Panamericana de la Salud", "Pan American Health Organization (PAHO)", "泛美卫生组织"], "ECDC": ["Centro Europeu de Prevenção e Controle de Doenças", "Centro Europeo para la Prevención y Control de Enfermedades", "European Centre for Disease Prevention and Control", "欧洲疾病预防控制中心"], "CDC": ["Centros de Controle de Doenças dos EUA", "Centros para el Control de Enfermedades de EE.UU.", "US Centers for Disease Control", "美国疾控中心"], "CNY": ["yuan chinês (moeda)", "yuan chino (moneda)", "Chinese yuan", "人民币"], "ECSA": ["costa leste da América do Sul", "costa este de Sudamérica", "East Coast South America", "南美东海岸"], "WCSA": ["costa oeste da América do Sul", "costa oeste de Sudamérica", "West Coast South America", "南美西海岸"]};
+{
 const T={
- pt:{tag:"Inteligência de risco diária · Corredor China–América Latina",ed:"Edição",arch:"Arquivo",tz:"Santiago · UTC−3",
-  r:{geo:"Radar Geopolítico",health:"Radar de Saúde Global",logistics:"Radar Logística & Energia"},
-  lv:["","Baixo","Moderado","Alto","Crítico"],risk:"Risco",short:"Curto prazo",medium:"Médio prazo",
-  act:{geo:"O que monitorar",health:"Como se precaver",logistics:"O que monitorar"},sec:"Setores expostos",src:"Fontes",
-  load:"Carregando edição…",err:"Não foi possível carregar as edições. Recarregue a página.",
-  disc:"Conteúdo informativo de inteligência de risco, elaborado a partir de fontes públicas citadas em cada radar. Não constitui recomendação de investimento nem orientação médica."},
- es:{tag:"Inteligencia de riesgo diaria · Corredor China–América Latina",ed:"Edición",arch:"Archivo",tz:"Santiago · UTC−3",
-  r:{geo:"Radar Geopolítico",health:"Radar de Salud Global",logistics:"Radar Logística y Energía"},
-  lv:["","Bajo","Moderado","Alto","Crítico"],risk:"Riesgo",short:"Corto plazo",medium:"Mediano plazo",
-  act:{geo:"Qué monitorear",health:"Cómo prevenir",logistics:"Qué monitorear"},sec:"Sectores expuestos",src:"Fuentes",
-  load:"Cargando edición…",err:"No se pudieron cargar las ediciones. Recargue la página.",
-  disc:"Contenido informativo de inteligencia de riesgo, elaborado a partir de fuentes públicas citadas en cada radar. No constituye recomendación de inversión ni orientación médica."},
- en:{tag:"Daily risk intelligence · China–Latin America corridor",ed:"Edition",arch:"Archive",tz:"Santiago · UTC−3",
-  r:{geo:"Geopolitical Radar",health:"Global Health Radar",logistics:"Logistics & Energy Radar"},
-  lv:["","Low","Moderate","High","Critical"],risk:"Risk",short:"Short term",medium:"Medium term",
-  act:{geo:"What to watch",health:"How to protect yourself",logistics:"What to watch"},sec:"Exposed sectors",src:"Sources",
-  load:"Loading edition…",err:"Editions could not be loaded. Reload the page.",
-  disc:"Informational risk-intelligence content built from the public sources cited in each radar. It is not investment advice or medical guidance."},
- zh:{tag:"每日风险情报 · 中国–拉丁美洲走廊",ed:"第",arch:"往期",tz:"圣地亚哥 · UTC−3",
-  r:{geo:"地缘政治雷达",health:"全球健康雷达",logistics:"物流与能源雷达"},
-  lv:["","低","中","高","极高"],risk:"风险",short:"短期",medium:"中期",
-  act:{geo:"关注要点",health:"防护建议",logistics:"关注要点"},sec:"受影响行业",src:"信息来源",
-  load:"正在加载…",err:"无法加载内容，请刷新页面。",
-  disc:"本内容为基于各雷达所引用公开来源的风险情报信息，不构成投资建议或医疗建议。"}
-};
-for(const k in ADD) Object.assign(T[k],ADD[k]);
-const SUB={pt:["Inscrever-se no canal","Abrir no YouTube"],es:["Suscribirse al canal","Abrir en YouTube"],en:["Subscribe to the channel","Open on YouTube"],zh:["订阅频道","在 YouTube 打开"]};
-for(const k in SUB){T[k].sub=SUB[k][0];T[k].yt=SUB[k][1];}
-const WHAT={pt:{k:"O que fazemos",t:"Inteligência antes da operação: custo posto, entrada em mercado e rotas China–América Latina. Consultoria boutique, um cliente por vez.",b:"Conheça a consultoria →",cta:{geo:"Esse cenário afeta o seu negócio na América Latina? Fale com a gente →",health:"Precisa avaliar o impacto na sua operação ou nos seus embarques? Fale com a gente →",logistics:"Como isso afeta o custo dos seus embarques? Fale com a gente →"}},
-es:{k:"Qué hacemos",t:"Inteligencia antes de la operación: costo puesto, entrada al mercado y rutas China–América Latina. Consultoría boutique, un cliente a la vez.",b:"Conozca la consultoría →",cta:{geo:"¿Este escenario afecta su negocio en América Latina? Hablemos →",health:"¿Necesita evaluar el impacto en su operación o sus embarques? Hablemos →",logistics:"¿Cómo afecta esto el costo de sus embarques? Hablemos →"}},
-en:{k:"What we do",t:"Intelligence before the operation: landed cost, market entry and China–Latin America routes. Boutique consultancy, one client at a time.",b:"Explore our consulting →",cta:{geo:"Does this scenario affect your business in Latin America? Let's talk →",health:"Need to assess the impact on your operation or shipments? Let's talk →",logistics:"How does this affect the cost of your shipments? Let's talk →"}},
-zh:{k:"我们做什么",t:"行动之前，先掌握情报：落地成本、市场进入及中国—拉美航线。精品咨询，同一时间只服务一位客户。",b:"了解咨询服务 →",cta:{geo:"这一局势是否影响您在拉丁美洲的业务？欢迎联系我们 →",health:"需要评估对您的运营或货运的影响？欢迎联系我们 →",logistics:"这会如何影响您的货运成本？欢迎联系我们 →"}}};
-const ORDER=["geo","health","logistics"];
-let DATA=null, lang="en", idx=0;
-// Idioma: escolha salva > idioma do aparelho (pt/es/zh) > ingles
-(function(){const L=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"]);
- for(const x of L){const k=String(x).toLowerCase().slice(0,2); if(T[k]){lang=k;break;}}})();
-try{const s=localStorage.getItem("mt-lang"); if(s&&T[s]) lang=s;}catch(e){}
+pt:{title:"Global Tendencies",tag:"Tremores, tempestades, surtos, energia e as rotas entre a China e a América Latina, num só planeta vivo. Escolha o que quer ver e explore.",enter:"Entrar no planeta",explore:"Explorar o planeta",exploreSub:"Ligue e desligue os temas. Clique no nome para voar até lá.",srcs:"Fontes: USGS, NASA EONET, OMS, IRC, ACLED, JMIC, WRI Global Power Plant Database, Natural Earth. Rotas marítimas ilustrativas.",feedT:"Acontecendo agora",feedSub:"Os eventos mais recentes dos temas ligados. Clique para ir até lá.",layersB:"Temas",dive:"Mergulhar na América Latina",world:"Visão global",replay:"Replay 7 dias",sound:"Coração da Terra",shot:"Capturar",rec:"Gravar 15 s",feedB:"Agora",replayL:"replay dos últimos 7 dias",
+g_nat:"NATUREZA",g_hum:"SAÚDE E SOCIEDADE",g_eco:"ECONOMIA E COMÉRCIO",
+quake:"Tremores de terra",quakeD:"Sismos de magnitude 4.5+ na última semana",storm:"Tempestades e ciclones",stormD:"Ciclones tropicais ativos",fire:"Incêndios florestais",fireD:"Focos ativos monitorados pela NASA",ice:"Gelo à deriva",iceD:"Icebergs que ameaçam a navegação",health:"Surtos de doenças",healthD:"Alertas oficiais da OMS, últimos 3 meses",geo:"Geopolítica",geoD:"Conflitos ativos e riscos à navegação",energy:"Energia renovável",energyD:"Usinas solares, eólicas e hidrelétricas na América Latina e grandes na China",freight:"Custos de frete",freightD:"Fretes China → América Latina, semana a semana",routes:"Rotas China → América Latina",routesD:"13 portos ligados por linhas marítimas",choke:"Gargalos marítimos",chokeD:"Panamá, Magalhães, Cabo, Malaca, Suez",soon:"em breve",
+live:"Ao vivo",shorts:"▶ Versão com vídeos curtos",aGeo:"Conflito ativo",aGeoM:"Se for viajar ou operar nesta região, consulte os alertas de viagem do seu governo.",aSea:"Risco à navegação",aSeaM:"Rotas marítimas afetadas: confirme prazos e seguro com o armador.",aSrc:"Ver fonte",aHealth:"Alerta sanitário ativo",aHealthM:"Se for viajar para esta região, consulte as recomendações oficiais.",aLink:"Ver aviso oficial",aQuakeS:"Tremor forte",aQuake:"Tremor",aQuakeM:"Zona sísmica ativa nesta semana.",aStorm:"Tempestade ativa",aFire:"Incêndio ativo",aEvM:"Evento em curso na região.",aIce:"Gelo à deriva",aIceM:"Iceberg monitorado nas rotas marítimas.",inLatam:"Na América Latina",toLatam:"A {km} km da América Latina",mute:"Desligar o som",unmute:"Ligar o som",fmtT:"Formato do vídeo",fmtV:"Vertical 9:16 · Reels, TikTok, Shorts",fmtS:"Quadrado 1:1 · LinkedIn",snap:"Instantâneo",here:"O seu lugar agora",near:"alertas ativos num raio de 1.500 km",none:"Nenhum evento registrado neste raio. Um raro momento de calma.",port:"Porto mais próximo",plants:"usinas renováveis",mw:"MW instalados",close:"Fechar",save:"Baixar imagem",saved:"Imagem salva",recOn:"Gravando… 15 s",dl:"Baixar vídeo",ago:"há",h:"h",d:"d",reading:"Leitura de risco: Global Tendencies",quakeS:"Tremor",shotT:"Sua imagem do planeta",recT:"Seu replay do planeta",noRec:"Este navegador não grava vídeo da página.",who:"Ver alerta da OMS",snd1:"Trilha ligada: Global Tendencies Heartbeat. Use fone. Ao gravar 15 s, a música entra no vídeo.",
+hT:"Como explorar",h1:"Gire e aproxime",h1d:"Arraste o globo para girar. Use a roda do mouse ou dois dedos para aproximar.",h2:"Escolha os temas",h2d:"No painel Explorar, ligue o que interessa: tremores, saúde, energia, rotas…",h3:"Toque em qualquer lugar",h3d:"Abre um cartão com tudo o que acontece num raio de 1.500 km.",h4:"Viaje no tempo",h4d:"Replay 7 dias mostra a semana do planeta em 24 segundos.",h5:"Compartilhe",h5d:"Capturar e Gravar 15 s geram imagem e vídeo prontos para redes sociais.",hGo:"Começar"},
+es:{title:"Global Tendencies",tag:"Sismos, tormentas, brotes, energía y las rutas entre China y América Latina, en un solo planeta vivo. Elige qué ver y explora.",enter:"Entrar al planeta",explore:"Explorar el planeta",exploreSub:"Activa y desactiva los temas. Haz clic en el nombre para volar hasta allí.",srcs:"Fuentes: USGS, NASA EONET, OMS, IRC, ACLED, JMIC, WRI Global Power Plant Database, Natural Earth. Rutas marítimas ilustrativas.",feedT:"Pasando ahora",feedSub:"Los eventos más recientes de los temas activos. Haz clic para ir.",layersB:"Temas",dive:"Sumergirse en América Latina",world:"Vista global",replay:"Replay 7 días",sound:"Corazón de la Tierra",shot:"Capturar",rec:"Grabar 15 s",feedB:"Ahora",replayL:"replay de los últimos 7 días",
+g_nat:"NATURALEZA",g_hum:"SALUD Y SOCIEDAD",g_eco:"ECONOMÍA Y COMERCIO",
+quake:"Sismos",quakeD:"Magnitud 4.5+ en la última semana",storm:"Tormentas y ciclones",stormD:"Ciclones tropicales activos",fire:"Incendios forestales",fireD:"Focos activos monitoreados por la NASA",ice:"Hielo a la deriva",iceD:"Icebergs que amenazan la navegación",health:"Brotes de enfermedades",healthD:"Alertas oficiales de la OMS, últimos 3 meses",geo:"Geopolítica",geoD:"Conflictos activos y riesgos para la navegación",energy:"Energía renovable",energyD:"Plantas solares, eólicas e hidroeléctricas en América Latina y grandes en China",freight:"Costos de flete",freightD:"Fletes China → América Latina, semana a semana",routes:"Rutas China → América Latina",routesD:"13 puertos unidos por líneas marítimas",choke:"Cuellos de botella marítimos",chokeD:"Panamá, Magallanes, Cabo, Malaca, Suez",soon:"pronto",
+live:"En vivo",shorts:"▶ Versión con videos cortos",aGeo:"Conflicto activo",aGeoM:"Si vas a viajar u operar en esta región, consulta las alertas de viaje de tu gobierno.",aSea:"Riesgo para la navegación",aSeaM:"Rutas marítimas afectadas: confirma plazos y seguro con la naviera.",aSrc:"Ver fuente",aHealth:"Alerta sanitaria activa",aHealthM:"Si vas a viajar a esta región, consulta las recomendaciones oficiales.",aLink:"Ver aviso oficial",aQuakeS:"Sismo fuerte",aQuake:"Sismo",aQuakeM:"Zona sísmica activa esta semana.",aStorm:"Tormenta activa",aFire:"Incendio activo",aEvM:"Evento en curso en la región.",aIce:"Hielo a la deriva",aIceM:"Iceberg monitoreado en las rutas marítimas.",inLatam:"En América Latina",toLatam:"A {km} km de América Latina",mute:"Apagar el sonido",unmute:"Activar el sonido",fmtT:"Formato del video",fmtV:"Vertical 9:16 · Reels, TikTok, Shorts",fmtS:"Cuadrado 1:1 · LinkedIn",snap:"Instantánea",here:"Tu lugar ahora",near:"alertas activas en un radio de 1.500 km",none:"Ningún evento en este radio. Un raro momento de calma.",port:"Puerto más cercano",plants:"plantas renovables",mw:"MW instalados",close:"Cerrar",save:"Descargar imagen",saved:"Imagen guardada",recOn:"Grabando… 15 s",dl:"Descargar video",ago:"hace",h:"h",d:"d",reading:"Lectura de riesgo: Global Tendencies",quakeS:"Sismo",shotT:"Tu imagen del planeta",recT:"Tu replay del planeta",noRec:"Este navegador no graba video de la página.",who:"Ver alerta de la OMS",snd1:"Música activada: Global Tendencies Heartbeat. Usa audífonos. Al grabar 15 s, la música entra en el video.",
+hT:"Cómo explorar",h1:"Gira y acerca",h1d:"Arrastra el globo para girarlo. Usa la rueda del ratón o dos dedos para acercar.",h2:"Elige los temas",h2d:"En el panel Explorar, activa lo que te interesa: sismos, salud, energía, rutas…",h3:"Toca cualquier lugar",h3d:"Abre una tarjeta con todo lo que pasa en 1.500 km a la redonda.",h4:"Viaja en el tiempo",h4d:"Replay 7 días muestra la semana del planeta en 24 segundos.",h5:"Comparte",h5d:"Capturar y Grabar 15 s generan imagen y video listos para redes.",hGo:"Empezar"},
+en:{title:"Global Tendencies",tag:"Quakes, storms, outbreaks, energy and the routes between China and Latin America, on one living planet. Choose what to see and explore.",enter:"Enter the planet",explore:"Explore the planet",exploreSub:"Switch themes on and off. Click a name to fly there.",srcs:"Sources: USGS, NASA EONET, WHO, IRC, ACLED, JMIC, WRI Global Power Plant Database, Natural Earth. Shipping routes are illustrative.",feedT:"Happening now",feedSub:"Latest events from the themes you switched on. Click to go there.",layersB:"Themes",dive:"Dive into Latin America",world:"Global view",replay:"7-day replay",sound:"Earth's heartbeat",shot:"Capture",rec:"Record 15 s",feedB:"Now",replayL:"replay of the last 7 days",
+g_nat:"NATURE",g_hum:"HEALTH AND SOCIETY",g_eco:"ECONOMY AND TRADE",
+quake:"Earthquakes",quakeD:"Magnitude 4.5+ in the last week",storm:"Storms and cyclones",stormD:"Active tropical cyclones",fire:"Wildfires",fireD:"Active fires tracked by NASA",ice:"Drifting ice",iceD:"Icebergs that threaten shipping",health:"Disease outbreaks",healthD:"Official WHO alerts, last 3 months",geo:"Geopolitics",geoD:"Active conflicts and shipping risks",energy:"Renewable energy",energyD:"Solar, wind and hydro plants in Latin America, and large ones in China",freight:"Freight costs",freightD:"China → Latin America rates, week by week",routes:"China → Latin America routes",routesD:"13 ports linked by shipping lanes",choke:"Maritime chokepoints",chokeD:"Panama, Magellan, Cape, Malacca, Suez",soon:"soon",
+live:"Live",shorts:"▶ Version with short videos",aGeo:"Active conflict",aGeoM:"If you plan to travel or operate here, check your government's travel advisories.",aSea:"Shipping risk",aSeaM:"Sea routes affected: confirm transit times and insurance with your carrier.",aSrc:"See source",aHealth:"Active health alert",aHealthM:"If you plan to travel to this region, check the official recommendations.",aLink:"See official notice",aQuakeS:"Strong quake",aQuake:"Quake",aQuakeM:"Seismically active zone this week.",aStorm:"Active storm",aFire:"Active fire",aEvM:"Event ongoing in the region.",aIce:"Drifting ice",aIceM:"Iceberg monitored on shipping routes.",inLatam:"In Latin America",toLatam:"{km} km from Latin America",mute:"Sound off",unmute:"Sound on",fmtT:"Video format",fmtV:"Vertical 9:16 · Reels, TikTok, Shorts",fmtS:"Square 1:1 · LinkedIn",snap:"Snapshot",here:"Your place right now",near:"active alerts within 1,500 km",none:"No events in this radius. A rare moment of calm.",port:"Nearest port",plants:"renewable plants",mw:"MW installed",close:"Close",save:"Download image",saved:"Image saved",recOn:"Recording… 15 s",dl:"Download video",ago:"",h:"h ago",d:"d ago",reading:"Risk reading: Global Tendencies",quakeS:"Quake",shotT:"Your planet snapshot",recT:"Your planet replay",noRec:"This browser can't record the page.",who:"Open WHO alert",snd1:"Soundtrack on: Global Tendencies Heartbeat. Use headphones. Your 15 s recordings include the music.",
+hT:"How to explore",h1:"Spin and zoom",h1d:"Drag the globe to spin it. Scroll or pinch to zoom.",h2:"Pick your themes",h2d:"In the Explore panel, switch on what matters: quakes, health, energy, routes…",h3:"Tap anywhere",h3d:"Opens a card with everything happening within 1,500 km.",h4:"Travel in time",h4d:"7-day replay plays the planet's week in 24 seconds.",h5:"Share it",h5d:"Capture and Record 15 s make images and videos ready for social media.",hGo:"Start"},
+zh:{title:"Global Tendencies",tag:"地震、风暴、疫情、能源，以及中国与拉美之间的航线，尽在一颗鲜活的星球。选择你想看的，开始探索。",enter:"进入地球",explore:"探索地球",exploreSub:"开关各个主题。点击名称即可飞往该处。",srcs:"来源：USGS、NASA EONET、世卫组织、IRC、ACLED、JMIC、WRI 全球电厂数据库、Natural Earth。航线为示意。",feedT:"正在发生",feedSub:"已开启主题的最新事件。点击即可前往。",layersB:"主题",dive:"深入拉丁美洲",world:"全球视图",replay:"7 天回放",sound:"地球心跳",shot:"截图",rec:"录制 15 秒",feedB:"实时",replayL:"过去 7 天回放",
+g_nat:"自然",g_hum:"健康与社会",g_eco:"经济与贸易",
+quake:"地震",quakeD:"过去一周 4.5 级以上",storm:"风暴与气旋",stormD:"活跃热带气旋",fire:"山火",fireD:"NASA 监测的活跃火点",ice:"漂流冰山",iceD:"威胁航运的冰山",health:"疫情暴发",healthD:"世卫组织官方警报，近 3 个月",geo:"地缘政治",geoD:"进行中的冲突与航运风险",energy:"可再生能源",energyD:"拉美的光伏、风电和水电站，以及中国大型电站",freight:"运费",freightD:"中国 → 拉美运价，逐周更新",routes:"中国 → 拉美航线",routesD:"13 个港口由海运航线相连",choke:"海上咽喉要道",chokeD:"巴拿马、麦哲伦、好望角、马六甲、苏伊士",soon:"即将推出",
+live:"实时",shorts:"▶ 短视频版",aGeo:"冲突进行中",aGeoM:"如计划前往或在该地区开展业务，请查阅本国政府的旅行警示。",aSea:"航运风险",aSeaM:"海运航线受影响：请与船公司确认时效与保险。",aSrc:"查看来源",aHealth:"卫生警报生效中",aHealthM:"如计划前往该地区，请查阅官方建议。",aLink:"查看官方通告",aQuakeS:"强震",aQuake:"地震",aQuakeM:"本周地震活跃区。",aStorm:"风暴进行中",aFire:"火灾进行中",aEvM:"该地区事件正在发生。",aIce:"浮冰",aIceM:"航线上受监测的冰山。",inLatam:"位于拉丁美洲",toLatam:"距拉丁美洲 {km} 公里",mute:"关闭声音",unmute:"开启声音",fmtT:"视频格式",fmtV:"竖屏 9:16 · Reels、抖音、Shorts",fmtS:"方形 1:1 · LinkedIn",snap:"快照",here:"此地此刻",near:"1500 公里范围内的有效警报",none:"此范围内暂无事件，难得的平静。",port:"最近港口",plants:"座可再生能源电站",mw:"兆瓦装机",close:"关闭",save:"下载图片",saved:"图片已保存",recOn:"录制中… 15 秒",dl:"下载视频",ago:"",h:"小时前",d:"天前",reading:"风险解读：Global Tendencies",quakeS:"地震",shotT:"你的地球截图",recT:"你的地球回放",noRec:"此浏览器无法录制页面。",who:"查看世卫警报",snd1:"配乐已开启：Global Tendencies Heartbeat。请戴耳机。录制的 15 秒视频会包含音乐。",
+hT:"如何探索",h1:"旋转与缩放",h1d:"拖动地球旋转，滚轮或双指缩放。",h2:"选择主题",h2d:"在“探索”面板开启你关心的：地震、健康、能源、航线…",h3:"点击任意位置",h3d:"打开卡片，查看 1500 公里内发生的一切。",h4:"时间旅行",h4d:"7 天回放用 24 秒展示地球的一周。",h5:"分享",h5d:"截图和录制 15 秒生成可直接发布的图片与视频。",hGo:"开始"}};
+let L="pt";
+try{const s=localStorage.getItem("gt-lang");if(T[s])L=s}catch(e){}
+const t=k=>T[L][k]??T.pt[k];
+const LI={pt:0,es:1,en:2,zh:3};
 const $=id=>document.getElementById(id);
-function el(tag,cls,txt){const e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;}
-function fmtDate(d,l){const loc={pt:"pt-BR",es:"es-CL",en:"en-GB",zh:"zh-CN"}[l];
-  try{return new Date(d+"T12:00:00").toLocaleDateString(loc,{weekday:"long",day:"numeric",month:"long",year:"numeric"});}catch(e){return d;}}
-function edLabel(e,l){return l==="zh"?`第 ${String(e.number).padStart(3,"0")} 期`:`${T[l].ed} ${String(e.number).padStart(3,"0")}`;}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const loc=()=>L==="zh"?"zh-CN":L;
+const LN=[["pt","PT"],["es","ES"],["en","EN"],["zh","中文"]];
 
-function render(){
-  const t=T[lang]; document.documentElement.lang=lang==="zh"?"zh-CN":lang;
-  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
-  $("tagline").textContent=t.tag; $("b-inst").textContent=t.inst; $("b-share").textContent=t.share; $("m-arch").textContent=t.arch; $("m-tz").textContent=t.tz; $("disc").textContent=t.disc;
-  {const w=WHAT[lang], box=$("what"); box.innerHTML=""; const d=el("div","t"); d.append(el("p","k",w.k),el("p",null,w.t)); const a=el("a","go",w.b); a.href="consultoria?lang="+lang; box.append(d,a);}
-  {const L={pt:["Perfil da empresa (PDF)","PT"],es:["Perfil de la empresa (PDF)","ES"],en:["Company profile (PDF)","EN"],zh:["公司简介（PDF）","ZH"]}[lang]; const pl=$("pdfl"); pl.innerHTML=""; const a=el("a",null,"↓ "+L[0]); a.href="files/GlobalTendencies_Profile_"+L[1]+".pdf"; a.target="_blank"; a.rel="noopener"; pl.append(a);}
-  if(!DATA) return;
-  const ed=DATA.editions[idx];
-  $("m-ed").innerHTML=""; const b=el("strong","num",edLabel(ed,lang)); $("m-ed").append(b," · ",fmtDate(ed.date,lang));
-  const pick=$("pick"); pick.innerHTML="";
-  DATA.editions.forEach((e,i)=>{const o=el("option",null,`${e.date} · ${edLabel(e,lang)}`); o.value=i; if(i===idx)o.selected=true; pick.append(o);});
+/* ---------- static data ---------- */
+const LATAM=new Set(["032","068","076","152","170","188","192","214","218","222","320","328","332","340","484","558","591","600","604","630","740","858","862","084","388","780","044","052"]);
+const CN="156";
+const CNP=[["Xangai",31.23,121.6],["Ningbo",29.87,121.85],["Shenzhen",22.5,114.1],["Qingdao",36.07,120.4],["Xiamen",24.45,118.1],["Tianjin",38.98,117.8]];
+const LAP=[["San Antonio",-33.59,-71.62],["Valparaíso",-33.03,-71.63],["Callao",-12.05,-77.15],["Chancay",-11.58,-77.27],["Guayaquil",-2.27,-79.9],["Buenaventura",3.88,-77.07],["Manzanillo",19.05,-104.32],["Lázaro Cárdenas",17.94,-102.18],["Colón",9.36,-79.9],["Cartagena",10.39,-75.53],["Santos",-23.98,-46.3],["Paranaguá",-25.5,-48.5],["Buenos Aires",-34.6,-58.37]];
+const CHOKE=[["Canal do Panamá",9.08,-79.68],["Estreito de Magalhães",-53.4,-70.9],["Cabo da Boa Esperança",-34.36,18.47],["Estreito de Malaca",2.5,101.5],["Bab el-Mandeb",12.6,43.3],["Canal de Suez",30.5,32.35]];
+const WP={"Buenaventura":[[12,-160]],"Guayaquil":[[0,-160]],"Colón":[[15,-155]],"Cartagena":[[15,-155],[9.36,-79.9]],"Callao":[[-5,-160]],"Chancay":[[-5,-160]],"San Antonio":[[-15,-150]],"Valparaíso":[[-15,-150]],"Santos":[[-34.8,19.5]],"Paranaguá":[[-34.8,19.5]],"Buenos Aires":[[-34.8,19.5]]};
+const ROUTES=LAP.flatMap((p,i)=>{const o=CNP[i%CNP.length],pts=[[o[1],o[2]],...(WP[p[0]]||[]),[p[1],p[2]]],a={dash:.6+Math.random()*.6,gap:1.4+Math.random(),time:2600+Math.random()*2400,name:o[0]+" → "+p[0]};
+  return pts.slice(1).map((q,k)=>({...a,startLat:pts[k][0],startLng:pts[k][1],endLat:q[0],endLng:q[1]}))});
+const EC={S:"#ffd23f",W:"#b8f2ff",H:"#4da3ff"};
 
-  const strip=$("strip"); strip.innerHTML="";
-  ORDER.forEach(k=>{const r=ed.radars[k]; if(!r)return; const lv=r.level, c=`var(--r${lv})`;
-    const a=el("a","gauge"); a.href="#"+k;
-    a.append(el("span","g-name",t.r[k]));
-    const bars=el("span","bars"); for(let i=1;i<=4;i++){const x=el("i"); if(i<=lv)x.style.background=c; bars.append(x);} a.append(bars);
-    a.append(el("span","g-level",`${t.risk}: ${t.lv[lv]}`)); strip.append(a);});
+/* layers: id, group, color, default on, fly target */
+const LAYERS=[
+ {id:"quake",g:"g_nat",c:"#36ff9a",on:true,fly:[10,150,2.3]},
+ {id:"storm",g:"g_nat",c:"#6fd3ff",on:true,fly:[-8,120,2.4]},
+ {id:"fire",g:"g_nat",c:"#ff8a3d",on:true,fly:[36,-90,1.6]},
+ {id:"ice",g:"g_nat",c:"#e8f1ff",on:false,fly:[-60,-40,1.9]},
+ {id:"health",g:"g_hum",c:"#ff5c8a",on:true,fly:[10,20,2.2]},
+ {id:"geo",g:"g_hum",c:"#c98bff",on:true,fly:[20,40,2.3]},
+ {id:"routes",g:"g_eco",c:"#ffc94d",on:true,fly:[0,-150,2.6]},
+ {id:"choke",g:"g_eco",c:"#ffc94d",on:true,fly:[10,-80,2.2]},
+ {id:"energy",g:"g_eco",c:"#ffd23f",on:false,fly:[-18,-62,1.35]},
+ {id:"freight",g:"g_eco",c:"#7dffcf",soon:true}];
+const ON={};
+try{const s=JSON.parse(localStorage.getItem("gt-layers")||"null");LAYERS.forEach(l=>ON[l.id]=s&&l.id in s?s[l.id]:!!l.on)}catch(e){LAYERS.forEach(l=>ON[l.id]=!!l.on)}
+const CATL={severeStorms:"storm",wildfires:"fire",seaLakeIce:"ice",volcanoes:"fire"};
+const lc=id=>LAYERS.find(l=>l.id===id).c;
+const qColor=m=>m>=6?"#ff4d6d":m>=5.3?"#ffb03b":"#36ff9a";
+const rgba=(hex,a)=>{const n=parseInt(hex.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
 
-  const main=$("main"); main.innerHTML="";
-  ORDER.forEach(k=>{const r=ed.radars[k]; if(!r)return; const c=r[lang]||r.pt;
-    const s=el("section","radar"); s.id=k; s.style.setProperty("--lv",`var(--r${r.level})`);
-    const h=el("div","r-head"); h.append(el("span","r-kicker",t.r[k]),el("span","chip",`${t.risk}: ${t.lv[r.level]}`)); s.append(h);
-    s.append(el("h2",null,c.title));
-    const ul=el("ul","facts"); c.bullets.forEach(x=>ul.append(el("li",null,x))); s.append(ul);
-    const hz=el("div","horizons");
-    [[t.short,c.short],[t.medium,c.medium]].forEach(([l,v])=>{const d=el("div","h"); d.append(el("p","h-label",l),el("p",null,v)); hz.append(d);}); s.append(hz);
-    const ac=el("div","action"); ac.append(el("p","h-label",t.act[k]),el("p",null,c.action)); s.append(ac);
-    const se=el("div","sectors"); se.append(el("span","lbl",t.sec)); c.sectors.forEach(x=>se.append(el("span","s",x))); s.append(se);
-    if(ed.videos&&ed.videos[k]){const id=ed.videos[k]; const f=el("figure","yt");
-      const fr=document.createElement("iframe"); fr.src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0&playsinline=1";
-      fr.title=t.r[k]+" · video"; fr.loading="lazy"; fr.allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"; fr.allowFullscreen=true; fr.referrerPolicy="strict-origin-when-cross-origin";
-      f.append(fr); const cap=el("figcaption","yt-cap"); const sub=el("a","btn",t.sub); sub.href="https://www.youtube.com/@IgorIdasEVindas?sub_confirmation=1"; sub.target="_blank"; sub.rel="noopener";
-      const yt=el("a","btn ghost",t.yt); yt.href="https://www.youtube.com/shorts/"+id; yt.target="_blank"; yt.rel="noopener"; cap.append(sub,yt); f.append(cap); s.append(f);}
-    {const p=el("p","r-cta"); const a=el("a",null,WHAT[lang].cta[k]); a.href="consultoria?lang="+lang; p.append(a); s.append(p);}
-    const src=(ed.sources||[]).filter(x=>x.radar===k);
-    if(src.length){const d=el("details"); d.append(el("summary",null,`${t.src} (${src.length})`)); const ol=el("ol");
-      src.forEach(x=>{const li=el("li"); const a=el("a",null,x.title); a.href=x.url; a.target="_blank"; a.rel="noopener"; li.append(a); ol.append(li);}); d.append(ol); s.append(d);}
-    main.append(s);});
-  const txt=JSON.stringify(ORDER.map(k=>ed.radars[k]&&(ed.radars[k][lang]||ed.radars[k].pt)));
-  const li=["pt","es","en","zh"].indexOf(lang); const found=Object.keys(GL).filter(w=>new RegExp("(^|[^A-Za-z])"+w+"([^A-Za-z]|$)").test(txt));
-  if(found.length){const g=el("section","gloss"); g.append(el("h3",null,t.gl)); const dl=el("dl");
-    found.forEach(w=>{dl.append(el("dt",null,w),el("dd",null,GL[w][li]));}); g.append(dl); main.append(g);}
+/* ---------- globe ---------- */
+const altD=()=>innerWidth<760?3.5:2.6;
+const G=new Globe($("globe"),{rendererConfig:{preserveDrawingBuffer:true,antialias:true}})
+ .globeImageUrl("g/earth-night.jpg").backgroundImageUrl("g/sky.jpg")
+ .atmosphereColor("#3d8bff").atmosphereAltitude(.22)
+ .width(innerWidth).height(innerHeight)
+ .pointOfView({lat:-8,lng:-70,altitude:altD()},0);
+G.controls().autoRotate=true;G.controls().autoRotateSpeed=.35;G.controls().enableDamping=true;
+function fitGlobe(){const c=$("card"),side=c&&c.classList.contains("cside")&&c.classList.contains("on");document.body.classList.toggle("carded",!!side);
+  if(side&&innerWidth>760)G.width(innerWidth-410).height(innerHeight);else if(side)G.width(innerWidth).height(Math.round(innerHeight*.5));else G.width(innerWidth).height(innerHeight)}
+addEventListener("resize",()=>fitGlobe());
+let dived=false;
+let FEATS=[];const GLOW={};
+fetch("g/countries.json").then(r=>r.json()).then(w=>{
+  FEATS=topojson.feature(w,w.objects.countries).features;
+  FEATS.forEach(f=>{let x0=180,x1=-180,y0=90,y1=-90;const polys=f.geometry.type==="Polygon"?[f.geometry.coordinates]:f.geometry.coordinates;polys.forEach(p=>p[0].forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}));f.bb=[x0,y0,x1,y1];f.polys=polys});
+  G.polygonsData(FEATS)
+   .polygonCapColor(f=>GLOW[f.id]?rgba(GLOW[f.id].c,.42):dived&&LATAM.has(f.id)?"rgba(20,60,140,.5)":LATAM.has(f.id)?"rgba(63,182,240,.05)":f.id===CN?"rgba(255,201,77,.06)":"rgba(0,0,0,0)")
+   .polygonSideColor(f=>GLOW[f.id]?rgba(GLOW[f.id].c,.75):LATAM.has(f.id)?(dived?"rgba(255,60,90,.55)":"rgba(63,182,240,.25)"):"rgba(61,139,255,.08)")
+   .polygonStrokeColor(f=>GLOW[f.id]?"#ffffff":LATAM.has(f.id)?"#3fb6f0":f.id===CN?"#ffc94d":"rgba(110,170,255,.28)")
+   .polygonAltitude(f=>GLOW[f.id]?(dived&&LATAM.has(f.id)?.075:.035):dived?(LATAM.has(f.id)?.045:.003):(LATAM.has(f.id)||f.id===CN?.008:.004))
+   .polygonsTransitionDuration(1400)
+   .polygonLabel(f=>`<b style="font-family:Sora">${esc(f.properties.name)}</b>`);
+});
+G.arcColor(d=>d.col||["rgba(255,201,77,.15)","rgba(255,201,77,.95)"]).arcDashLength(d=>d.dash).arcDashGap(d=>d.gap).arcDashAnimateTime(d=>d.time).arcStroke(.55).arcAltitudeAutoScale(.28).arcLabel(d=>esc(d.name));
+G.labelText(d=>d.n.normalize("NFD").replace(/[\u0300-\u036f]/g,"")).labelColor(d=>d.c).labelSize(d=>d.s).labelDotRadius(d=>d.s*.45).labelResolution(2).labelAltitude(.012);
+G.pointColor(d=>d.c).pointRadius(d=>d.r).pointAltitude(d=>d.a).pointResolution(8).pointLabel(d=>`<span style="font-family:Inter;font-size:13px">${esc(d.lab)}</span>`);
+G.ringColor(d=>x=>rgba(d.c,Math.max(0,1-x))).ringMaxRadius(d=>d.r).ringPropagationSpeed(d=>d.sp).ringRepeatPeriod(d=>d.rp).ringResolution(48);
+
+/* ---------- country glow: the place in the news lights up ---------- */
+function inRing(x,y,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+function countryAt(lat,lng){for(const f of FEATS){const b=f.bb;if(lng<b[0]||lng>b[2]||lat<b[1]||lat>b[3])continue;if(f.polys.some(p=>inRing(lng,lat,p[0])&&!p.slice(1).some(h=>inRing(lng,lat,h))))return f}return null}
+let glowT=null;
+function glow(lat,lng,c="#3fb6f0",ms=3800){if(!FEATS.length||lat==null)return;const f=countryAt(lat,lng);if(!f)return;
+  GLOW[f.id]={c,until:performance.now()+ms};clearTimeout(glowT);glowT=setTimeout(refreshGlow,60);setTimeout(refreshGlow,ms+50)}
+let lastGlow=0;
+function refreshGlow(){const now=performance.now();for(const k in GLOW)if(GLOW[k].until<now)delete GLOW[k];if(now-lastGlow<250){clearTimeout(glowT);glowT=setTimeout(refreshGlow,260);return}lastGlow=now;G.polygonsData([...G.polygonsData()])}
+
+/* ---------- data ---------- */
+let DATA=null,GEO={items:[]},HEALTH={items:[],global:[]},ENERGY=[],LIVE=false;
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error("t")),ms))]);
+async function loadLive(){
+  const [u,e]=await withTimeout(Promise.all([
+    fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson").then(r=>{if(!r.ok)throw 0;return r.json()}),
+    fetch("https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=30").then(r=>r.ok?r.json():{events:[]}).catch(()=>({events:[]}))]),6000);
+  const quakes=u.features.map(f=>({m:f.properties.mag,p:f.properties.place||"",t:f.properties.time,lon:f.geometry.coordinates[0],lat:f.geometry.coordinates[1],d:f.geometry.coordinates[2]}));
+  const events=(e.events||[]).filter(v=>!/^Prescribed/i.test(v.title)).map(v=>{const g=v.geometry[v.geometry.length-1];let c=g.coordinates;while(Array.isArray(c[0]))c=c[0];return{title:v.title,cat:v.categories[0]?.id,date:g.date,lon:c[0],lat:c[1]}}).filter(v=>CATL[v.cat]);
+  return{quakes,events,quakesAsOf:new Date().toISOString(),eonetAsOf:new Date().toISOString()};
 }
-document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.l; try{localStorage.setItem("mt-lang",lang)}catch(e){} render();}));
-let deferred=null;
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;});
-const UA=navigator.userAgent||"";
-const IOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-const INAPP=/LinkedInApp|FBAN|FBAV|Instagram|Line\/|MicroMessenger|WhatsApp|TikTok|Twitter|GSA\//i.test(UA);
-const STANDALONE=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-const IH={
- pt:{inapp:"Você abriu o app dentro de outro aplicativo (LinkedIn, WhatsApp, Instagram…), que não permite instalar. Toque em <b>⋯ › Abrir no navegador</b> (Safari no iPhone, Chrome no Android) ou copie o link e cole no navegador.",copy:"Copiar link",ios:"<p><b>iPhone/iPad:</b> no Safari, toque em <b>Compartilhar</b> (quadrado com seta para cima) › role para baixo › <b>Adicionar à Tela de Início</b> › <b>Adicionar</b>.</p>",and:"<p><b>Android (Chrome):</b> menu <b>⋮</b> › <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>",desk:"<p><b>Computador (Chrome/Edge):</b> ícone de instalar no fim da barra de endereço, ou menu <b>⋮</b> › <b>Transmitir, salvar e compartilhar › Instalar</b>.</p>",done:"O Global Tendencies já está instalado neste aparelho."},
- es:{inapp:"Abriste la app dentro de otra aplicación (LinkedIn, WhatsApp, Instagram…), que no permite instalar. Toca <b>⋯ › Abrir en el navegador</b> (Safari en iPhone, Chrome en Android) o copia el enlace y pégalo en el navegador.",copy:"Copiar enlace",ios:"<p><b>iPhone/iPad:</b> en Safari, toca <b>Compartir</b> (cuadrado con flecha hacia arriba) › baja › <b>Agregar a inicio</b> › <b>Agregar</b>.</p>",and:"<p><b>Android (Chrome):</b> menú <b>⋮</b> › <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</p>",desk:"<p><b>Computador (Chrome/Edge):</b> ícono de instalar al final de la barra de direcciones, o menú <b>⋮</b> › <b>Transmitir, guardar y compartir › Instalar</b>.</p>",done:"Global Tendencies ya está instalada en este dispositivo."},
- en:{inapp:"You opened the app inside another app (LinkedIn, WhatsApp, Instagram…), which can't install it. Tap <b>⋯ › Open in browser</b> (Safari on iPhone, Chrome on Android) or copy the link and paste it in your browser.",copy:"Copy link",ios:"<p><b>iPhone/iPad:</b> in Safari, tap <b>Share</b> (square with up arrow) › scroll down › <b>Add to Home Screen</b> › <b>Add</b>.</p>",and:"<p><b>Android (Chrome):</b> menu <b>⋮</b> › <b>Install app</b> or <b>Add to Home screen</b>.</p>",desk:"<p><b>Computer (Chrome/Edge):</b> install icon at the end of the address bar, or menu <b>⋮</b> › <b>Cast, save and share › Install</b>.</p>",done:"Global Tendencies is already installed on this device."},
- zh:{inapp:"您在其他应用（领英、WhatsApp、微信等）内打开了本页，无法安装。请点击 <b>⋯ › 在浏览器中打开</b>（iPhone 用 Safari，安卓用 Chrome），或复制链接到浏览器打开。",copy:"复制链接",ios:"<p><b>iPhone/iPad：</b>在 Safari 中点击<b>分享</b> › 向下滑动 › <b>添加到主屏幕</b> › <b>添加</b>。</p>",and:"<p><b>安卓（Chrome）：</b>菜单 <b>⋮</b> › <b>安装应用</b>。</p>",desk:"<p><b>电脑（Chrome/Edge）：</b>点击地址栏末尾的安装图标。</p>",done:"Global Tendencies 已安装在此设备上。"}};
-function helpHTML(){const x=IH[lang];
-  if(STANDALONE) return "<p>"+x.done+"</p>";
-  if(INAPP) return "<p>"+x.inapp+"</p><p><button type='button' class='btn ghost' id='b-copy'>"+x.copy+"</button></p>";
-  if(IOS) return x.ios;
-  if(/Android/i.test(UA)) return x.and;
-  return x.desk;}
-if(STANDALONE) $("b-inst").hidden=true;
-window.addEventListener("appinstalled",()=>{$("b-inst").hidden=true;$("help").hidden=true;});
-$("b-inst").addEventListener("click",async()=>{
-  const h=$("help");
-  if(deferred&&!INAPP){const d=deferred; deferred=null;
-    try{await d.prompt(); const c=await d.userChoice; if(c&&c.outcome==="accepted"){h.hidden=true;return;}}catch(e){}}
-  if(IOS&&!INAPP&&!STANDALONE){iosSheet();return;}
-  h.innerHTML=helpHTML(); h.hidden=false; h.scrollIntoView({block:"nearest",behavior:"smooth"});
-  const cp=document.getElementById("b-copy");
-  if(cp) cp.addEventListener("click",async()=>{const u=location.href.split("#")[0];
-    try{await navigator.clipboard.writeText(u); cp.textContent=T[lang].copied;}catch(e){window.prompt("",u);}});});
-
-/* ---- Install banner (store-like) ---- */
-const BN={pt:["App grátis · radar de 1 minuto por dia","Instalar","Instalar no iPhone","Toque em <b>Compartilhar</b> na barra do Safari","Escolha <b>Adicionar à Tela de Início</b>","Toque em <b>Adicionar</b>. Pronto!","Entendi"],
- es:["App gratis · radar de 1 minuto al día","Instalar","Instalar en iPhone","Toca <b>Compartir</b> en la barra de Safari","Elige <b>Agregar a inicio</b>","Toca <b>Agregar</b>. ¡Listo!","Entendido"],
- en:["Free app · 1-minute daily radar","Install","Install on iPhone","Tap <b>Share</b> in Safari's toolbar","Choose <b>Add to Home Screen</b>","Tap <b>Add</b>. Done!","Got it"],
- zh:["免费应用 · 每日一分钟风险雷达","安装","在 iPhone 上安装","点击 Safari 工具栏中的<b>分享</b>","选择<b>添加到主屏幕</b>","点击<b>添加</b>，完成！","知道了"]};
-const SHARE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
-const ADD_SVG='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
-(function(){
-  const css=document.createElement("style");
-  css.textContent=`.gt-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:12px;background:#111F36;border:1px solid #2A4468;border-radius:16px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:560px;margin:0 auto;animation:gtUp .35s ease both}
-.gt-bar img{width:46px;height:46px;border-radius:11px;flex:none}
-.gt-bar .t{flex:1;min-width:0;line-height:1.25}.gt-bar .t b{display:block;font:700 .98rem var(--display);color:var(--ink)}.gt-bar .t span{font-size:.8rem;color:var(--muted)}
-.gt-bar .go{font:700 .9rem var(--display);background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
-.gt-bar .x{background:none;border:0;color:var(--muted);font-size:1.3rem;line-height:1;padding:4px 6px;cursor:pointer}
-.gt-sheet{position:fixed;inset:0;z-index:60;background:rgba(3,8,18,.72);display:flex;align-items:flex-end;justify-content:center}
-.gt-sheet .card{width:100%;max-width:520px;background:#0F1C31;border:1px solid #2A4468;border-radius:20px 20px 0 0;padding:20px 20px calc(96px + env(safe-area-inset-bottom,0px));color:var(--ink);animation:gtUp .3s ease both}
-.gt-sheet h3{margin:0 0 14px;font:700 1.15rem var(--display);display:flex;align-items:center;gap:10px}.gt-sheet h3 img{width:36px;height:36px;border-radius:9px}
-.gt-sheet ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
-.gt-sheet li{display:flex;align-items:center;gap:12px;font-size:.98rem}.gt-sheet li i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 .9rem var(--display)}
-.gt-sheet li .ic{color:#3FB6F0;display:inline-flex;vertical-align:middle}
-.gt-sheet .ok{margin-top:18px;width:100%;font:700 1rem var(--display);background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:12px;cursor:pointer}
-.gt-arrow{position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:61;color:#3FB6F0;animation:gtBob 1s ease-in-out infinite}
-.gt-arrow.ipad{top:8px;bottom:auto;left:auto;right:96px;transform:rotate(180deg);animation:gtBobUp 1s ease-in-out infinite}
-@keyframes gtUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-@keyframes gtBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
-@keyframes gtBobUp{0%,100%{transform:rotate(180deg) translateY(0)}50%{transform:rotate(180deg) translateY(8px)}}
-@media (prefers-reduced-motion:reduce){.gt-bar,.gt-sheet .card,.gt-arrow{animation:none}}`;
-  document.head.append(css);
-})();
-function iosSheet(){
-  const b=BN[lang]; const ipad=/iPad/.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  const s=document.createElement("div"); s.className="gt-sheet"; s.setAttribute("role","dialog"); s.setAttribute("aria-modal","true");
-  s.innerHTML=`<div class="card"><h3><img src="icons/icon_180.png" alt="">${b[2]}</h3><ol>
-   <li><i>1</i><span>${b[3]} <span class="ic">${SHARE_SVG}</span></span></li>
-   <li><i>2</i><span>${b[4]} <span class="ic">${ADD_SVG}</span></span></li>
-   <li><i>3</i><span>${b[5]}</span></li></ol><button type="button" class="ok">${b[6]}</button></div>`;
-  const ar=document.createElement("div"); ar.className="gt-arrow"+(ipad?" ipad":""); ar.innerHTML='<svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor" aria-hidden="true"><path d="M12 22l-8-9h5V2h6v11h5z"/></svg>';
-  const safari=!/CriOS|FxiOS|EdgiOS|OPiOS/.test(UA);
-  const close=()=>{s.remove();ar.remove();};
-  s.addEventListener("click",e=>{if(e.target===s||e.target.classList.contains("ok"))close();});
-  document.body.append(s); if(safari) document.body.append(ar);
+async function boot(){
+  const side=Promise.all([fetch("g/geo.json").then(r=>r.json()).catch(()=>GEO),fetch("g/health.json").then(r=>r.json()).catch(()=>HEALTH),fetch("g/energy.json").then(r=>r.json()).catch(()=>[])]);
+  try{DATA=await loadLive();LIVE=true}catch(x){DATA=await fetch("g/data.json").then(r=>r.json());LIVE=false}
+  [GEO,HEALTH,ENERGY]=await side;
+  DATA.quakes.sort((a,b)=>b.t-a.t);
+  renderAll();
 }
-function dismissed(){try{return Number(localStorage.getItem("gt-bar-x")||0)>Date.now()}catch(e){return false}}
-function showBar(){
-  if(STANDALONE||dismissed()||document.querySelector(".gt-bar")) return;
-  const mobile=IOS||/Android/i.test(UA);
-  if(!mobile&&!deferred) return;
-  const b=BN[lang]; const bar=document.createElement("div"); bar.className="gt-bar";
-  bar.innerHTML=`<img src="icons/icon_192.png" alt=""><div class="t"><b>Global Tendencies</b><span>${b[0]}</span></div><button type="button" class="go">${b[1]}</button><button type="button" class="x" aria-label="×">×</button>`;
-  bar.querySelector(".x").addEventListener("click",()=>{bar.remove();try{localStorage.setItem("gt-bar-x",String(Date.now()+7*864e5))}catch(e){}});
-  bar.querySelector(".go").addEventListener("click",()=>$("b-inst").click());
-  document.body.append(bar);
-}
-window.addEventListener("beforeinstallprompt",()=>setTimeout(showBar,300));
-window.addEventListener("appinstalled",()=>{const x=document.querySelector(".gt-bar");if(x)x.remove();});
-setTimeout(showBar,1500);
+const fmtD=s=>new Date(/^\d{4}-\d\d-\d\d$/.test(s)?s+"T12:00:00":s).toLocaleDateString(loc(),{day:"2-digit",month:"short",year:"numeric"});
+function ago(ms){const h=(Date.now()-ms)/36e5;if(h<0||!LIVE)return new Date(ms).toLocaleString(loc(),{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});return h<48?`${t("ago")} ${Math.round(h)} ${t("h")}`.trim():`${t("ago")} ${Math.round(h/24)} ${t("d")}`.trim()}
+const evOf=k=>DATA?DATA.events.filter(e=>CATL[e.cat]===k):[];
+const count=id=>({quake:DATA?.quakes.length,storm:evOf("storm").length,fire:evOf("fire").length,ice:evOf("ice").length,health:HEALTH.items.length,geo:GEO.items.length,energy:ENERGY.length,routes:LAP.length,choke:CHOKE.length}[id]??"");
 
-$("b-share").addEventListener("click",async()=>{
-  const url=location.href.split("#")[0], msg=T[lang].msg;
-  if(navigator.share){try{await navigator.share({title:"Global Tendencies",text:msg,url});return;}catch(e){}}
-  window.open("https://wa.me/?text="+encodeURIComponent(msg+" "+url),"_blank","noopener");});
-$("pick").addEventListener("change",e=>{idx=+e.target.value; render(); window.scrollTo({top:0});});
-$("status").textContent=T[lang].load; render();
-fetch("editions.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0; return r.json();}).then(d=>{
-  d.editions.sort((a,b)=>b.date.localeCompare(a.date)); DATA=d; idx=0; render();
-  if(location.hash){const x=document.getElementById(location.hash.slice(1)); if(x)x.scrollIntoView();}
-}).catch(()=>{$("main").innerHTML=""; $("main").append(el("p","status",T[lang].err));});
+function renderLayers(){
+  let g="";
+  $("layers").innerHTML=LAYERS.map(l=>{const head=l.g!==g?`<div class="grp">${esc(t(l.g))}</div>`:"";g=l.g;
+    return head+`<button class="ly ${ON[l.id]&&!l.soon?"on":""} ${l.soon?"soon":""}" data-ly="${l.id}" ${l.soon?'aria-disabled="true"':`aria-pressed="${!!ON[l.id]}"`}>
+      <span class="dot" style="color:${l.c}"></span>
+      <span><span class="nm">${esc(t(l.id))}</span><span class="ds">${esc(t(l.id+"D"))}</span></span>
+      <span class="ct">${l.soon?`<span class="tag">${esc(t("soon"))}</span>`:`${esc(count(l.id))}<span class="sw"></span>`}</span></button>`}).join("");
+}
+$("layers").addEventListener("click",e=>{const b=e.target.closest("[data-ly]");if(!b)return;const l=LAYERS.find(x=>x.id===b.dataset.ly);if(l.soon)return toast(t(l.id)+" · "+t("soon"));
+  const onSw=e.target.closest(".ct");
+  if(onSw||!ON[l.id]){ON[l.id]=!ON[l.id];try{localStorage.setItem("gt-layers",JSON.stringify(ON))}catch(x){}renderAll()}
+  if(!onSw&&ON[l.id]&&l.fly){fly(l.fly[0],l.fly[1],l.fly[2]);if(innerWidth<1000)$("side").classList.remove("open")}});
+
+function points(){const P=[];
+  if(ON.quake)DATA.quakes.forEach(e=>P.push({lat:e.lat,lng:e.lon,c:qColor(e.m),r:.18+(e.m-4.5)*.22,a:.01+(e.m-4.5)*.03,lab:`${t("quakeS")} M${e.m.toFixed(1)} · ${e.p}`}));
+  DATA.events.forEach(e=>{const k=CATL[e.cat];if(ON[k])P.push({lat:e.lat,lng:e.lon,c:lc(k),r:.32,a:.015,lab:e.title})});
+  if(ON.geo)GEO.items.forEach(g=>P.push({lat:g.lat,lng:g.lon,c:lc("geo"),r:.6,a:.025,lab:`${g.where[LI[L]]} · ${g.n[LI[L]]} · ${g.src}`}));
+  if(ON.health)HEALTH.items.forEach(h=>P.push({lat:h.lat,lng:h.lon,c:lc("health"),r:.55,a:.02,lab:`${h.n[LI[L]]} · ${h.where} · ${fmtD(h.date)}`}));
+  if(ON.energy)ENERGY.forEach(e=>P.push({lat:e[4],lng:e[5],c:EC[e[2]],r:.08+Math.min(.5,e[3]/6000),a:.003+Math.min(.05,e[3]/250000),lab:`${e[0]} · ${e[1]} · ${e[3].toLocaleString(loc())} MW`}));
+  return P}
+const baseRings=()=>{const R=[];
+  if(ON.quake)DATA.quakes.forEach(e=>R.push({lat:e.lat,lng:e.lon,c:qColor(e.m),r:1.5+(e.m-4.5)*2.4,sp:1+(e.m-4.5),rp:900+Math.random()*900}));
+  DATA.events.forEach(e=>{const k=CATL[e.cat];if(ON[k])R.push({lat:e.lat,lng:e.lon,c:lc(k),r:2.6,sp:1.2,rp:1500})});
+  if(ON.geo)GEO.items.forEach(g=>R.push({lat:g.lat,lng:g.lon,c:lc("geo"),r:3.8,sp:.9,rp:2200}));
+  if(ON.health)HEALTH.items.forEach(h=>R.push({lat:h.lat,lng:h.lon,c:lc("health"),r:4.5,sp:1.4,rp:1300}));
+  if(ON.choke)CHOKE.forEach(c=>R.push({lat:c[1],lng:c[2],c:"#ffc94d",r:2.2,sp:.8,rp:2200}));
+  return R};
+function labels(){const A=[];
+  if(ON.choke)CHOKE.forEach(c=>A.push({n:c[0],lat:c[1],lng:c[2],c:"#ffc94d",s:.55}));
+  if(ON.routes){LAP.forEach(p=>A.push({n:p[0],lat:p[1],lng:p[2],c:"rgba(63,182,240,.85)",s:.38}));CNP.slice(0,3).forEach(p=>A.push({n:p[0],lat:p[1],lng:p[2],c:"rgba(255,201,77,.85)",s:.38}))}
+  return A}
+function feedItems(){const F=[];
+  if(ON.quake)DATA.quakes.forEach(e=>F.push({t:e.t,lat:e.lat,lng:e.lon,c:qColor(e.m),tag:e.m.toFixed(1),n:e.p,s:`${ago(e.t)} · ${Math.round(e.d)} km`}));
+  if(ON.geo)GEO.items.forEach(g=>F.push({t:Date.parse((GEO.asOf||"2026-12-15")+"T12:00:00"),lat:g.lat,lng:g.lon,c:lc("geo"),tag:g.src,n:`${g.where[LI[L]]} · ${g.n[LI[L]]}`,s:fmtD(GEO.asOf||"2026-12-15"),url:g.url}));
+  if(ON.health)HEALTH.items.forEach(h=>F.push({t:Date.parse(h.date+"T12:00:00"),lat:h.lat,lng:h.lon,c:lc("health"),tag:L==="en"?"WHO":L==="zh"?"世卫":"OMS",n:`${h.n[LI[L]]} · ${h.where}`,s:fmtD(h.date),url:h.url}));
+  DATA.events.forEach(e=>{const k=CATL[e.cat];if(ON[k])F.push({t:Date.parse(e.date),lat:e.lat,lng:e.lon,c:lc(k),tag:k==="storm"?"⟳":k==="ice"?"❄":"▲",n:e.title,s:fmtD(e.date)})});
+  return F.sort((a,b)=>b.t-a.t).slice(0,80)}
+let FEED=[];
+function renderAll(){
+  if(!DATA)return renderLayers();
+  renderLayers();
+  $("badge").classList.toggle("live",LIVE);
+  $("srcTxt").textContent=LIVE?t("live"):t("snap")+" "+fmtD(DATA.quakesAsOf);
+  $("asof").textContent=LIVE?"":"· "+t("snap")+": USGS "+fmtD(DATA.quakesAsOf)+", NASA "+fmtD(DATA.eonetAsOf)+", OMS "+fmtD(HEALTH.asOf||DATA.quakesAsOf)+", IRC/ACLED/JMIC "+fmtD(GEO.asOf||"2026-12-15")+", WRI 2021.";
+  FEED=feedItems();
+  $("list").innerHTML=FEED.map((e,i)=>`<li><button data-k="${i}"><span class="mg" style="color:${e.c};background:${rgba(e.c,.13)}">${esc(e.tag)}</span><span><span class="pl">${esc(e.n)}</span><small>${esc(e.s)}</small></span></button></li>`).join("");
+  G.pointsData(points());G.arcsData(ON.routes?ROUTES:[]);G.labelsData(labels());
+  if(!replaying)G.ringsData(baseRings());
+}
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const f=FEED[+b.dataset.k];glow(f.lat,f.lng,f.c,6000);fly(f.lat,f.lng,.9);local(f.lat,f.lng);if(innerWidth<1300)$("feed").classList.remove("open")});
+function fly(lat,lng,alt){G.controls().autoRotate=false;G.pointOfView({lat,lng,altitude:alt},1600)}
+
+/* ---------- language ---------- */
+function paintLang(){
+  document.documentElement.lang=L==="zh"?"zh-CN":L;
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+  for(const id of["langs1","langs2"])$(id).innerHTML=LN.map(([k,v])=>`<button data-l="${k}" class="${k===L?"on":""}">${v}</button>`).join("");
+  document.title="Global Tendencies";$("bSound").textContent=t(window.__snd?"mute":"unmute");
+  renderAll();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(b){L=b.dataset.l;try{localStorage.setItem("gt-lang",L)}catch(x){}paintLang()}});
+
+/* ---------- dive ---------- */
+function setDive(v){if(v!==dived)sweep(v);dived=v;G.polygonsData([...G.polygonsData()]);$("bDive").classList.toggle("on",v);
+  if(v){G.controls().autoRotate=false;G.pointOfView({lat:-16,lng:-66,altitude:innerWidth<760?2:1.25},2200)}else{G.pointOfView({lat:-8,lng:-70,altitude:altD()},2000);G.controls().autoRotate=true}}
+$("bDive").onclick=()=>setDive(!dived);
+$("bWorld").onclick=()=>{setDive(false);G.pointOfView({lat:15,lng:20,altitude:altD()+.2},2000)};
+
+/* ---------- sound: Earth's breath ----------
+   Original Indian-style soundscape, synthesized in the browser:
+   tanpura drone (Sa-Pa) breathing at 0.1 Hz = 6 breaths/min, a distant sitar improvising in raga Bhupali (Sa Re Ga Pa Dha)
+   with meend glides, swarmandal harp cascades, singing bowls for strong quakes, all in a large hall reverb.
+   Strings use Karplus-Strong synthesis. Each event note is placed in stereo where it happens on the globe. */
+let AC=null,soundOn=false,master=null,dry=null,breathG=null,nodes=[],timers=[],ambT=null,lastNote=0,active=0;
+const BPM=54,BEAT=60/BPM;let inst=null;let nextBeat=0,beatN=0,flowI=0;
+const KS={};
+const SA=128.43;
+const BHUP=[1,9/8,5/4,3/2,5/3];
+const scale=(lo,hi)=>{const o=[];for(let k=-2;k<4;k++)BHUP.forEach(r=>{const f=SA*r*2**k;if(f>=lo&&f<=hi)o.push(f)});return o.sort((a,b)=>a-b)};
+const SITAR=scale(250,700),SWAR=scale(500,2100),BOWLF=[128.43,144.48,160.54,192.64,214.05,256.87];
+function ks(f,dur,{bright=.5,decay=.996,buzz=0}={}){
+  const key=[f.toFixed(2),dur,bright,decay,buzz].join();if(KS[key])return KS[key];
+  const sr=AC.sampleRate,n=Math.floor(sr*dur),b=AC.createBuffer(1,n,sr),y=b.getChannelData(0),P=sr/f,ip=Math.floor(P),fr=P-ip;
+  let lp=0;for(let i=0;i<ip+2&&i<n;i++){lp=lp*(1-bright)+(Math.random()*2-1)*bright;y[i]=lp}
+  for(let i=ip+2;i<n;i++){const a=y[i-ip]*(1-fr)+y[i-ip-1]*fr,c=y[i-ip-1]*(1-fr)+y[i-ip-2]*fr;y[i]=decay*.5*(a+c)}
+  if(buzz){let h=0;for(let i=0;i<n;i++){const v=y[i],z=Math.tanh(v*6)-v*.6;h=.7*h+.3*z;y[i]=v+buzz*(z-h)}}
+  let m=0;for(let i=0;i<n;i++)m=Math.max(m,Math.abs(y[i]));if(m)for(let i=0;i<n;i++)y[i]/=m;
+  return KS[key]=b}
+function impulse(sec,decay){const r=AC.sampleRate,len=r*sec,b=AC.createBuffer(2,len,r);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay)}return b}
+function out(pan=0,vol=1,wet=1){const g=AC.createGain();g.gain.value=vol;const p=AC.createStereoPanner();p.pan.value=pan;g.connect(p);p.connect(dry);const s=AC.createGain();s.gain.value=wet;p.connect(s);s.connect(dry.send);return{g,p}}
+function pluck(buf,t,{pan=0,vol=.3,wet=1,rate=1,bendFrom=0,lp=0,dest=null}={}){
+  const s=AC.createBufferSource();s.buffer=buf;s.playbackRate.setValueAtTime(bendFrom||rate,t);if(bendFrom)s.playbackRate.linearRampToValueAtTime(rate,t+.28);
+  let node=s;if(lp){const f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=lp;s.connect(f);node=f}
+  const o=dest||out(pan,vol,wet).g;node.connect(o);s.start(t);return s}
+function startSynthOld(){
+  const now=AC.currentTime;
+  master=AC.createGain();master.gain.value=0;const warm=AC.createBiquadFilter();warm.type="lowpass";warm.frequency.value=3200;const comp=AC.createDynamicsCompressor();comp.threshold.value=-24;comp.ratio.value=4;comp.knee.value=12;comp.attack.value=.02;comp.release.value=.4;master.connect(warm);warm.connect(comp);comp.connect(AC.destination);
+  const rev=AC.createConvolver();rev.buffer=impulse(6.5,2.4);const wetG=AC.createGain();wetG.gain.value=.6;rev.connect(wetG);wetG.connect(master);
+  dry=AC.createGain();dry.gain.value=.75;dry.connect(master);dry.send=AC.createGain();dry.send.connect(rev);
+  /* tanpura: Pa - Sa' - Sa' - Sa, endlessly, swelling with the breath */
+  breathG=AC.createGain();breathG.gain.value=.75;breathG.connect(dry);const bs=AC.createGain();bs.gain.value=.8;breathG.connect(bs);bs.connect(dry.send);
+  const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=1/(8*BEAT);lg.gain.value=.2;lfo.connect(lg);lg.connect(breathG.gain);lfo.start();nodes.push(lfo);
+  const TAN=[[SA*3/4,-.35],[SA,.15],[SA,.3],[SA/2,-.1]],tb=TAN.map(([f])=>ks(f/2,9,{bright:.25,decay:.9995,buzz:.25}));
+  let k=0,tt=now+.3;const tanLoop=()=>{while(tt<AC.currentTime+1.5){const[,pan]=TAN[k%4];pluck(tb[k%4],tt,{pan,vol:.09,dest:(()=>{const o=AC.createGain();o.gain.value=.09;const p=AC.createStereoPanner();p.pan.value=pan;o.connect(p);p.connect(breathG);return o})()});tt+=BEAT*2;k++}};
+  tanLoop();timers.push(setInterval(tanLoop,500));
+  /* distant ocean */
+  const len=AC.sampleRate*4,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);let last=0;for(let i=0;i<len;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*3.2}
+  const n=AC.createBufferSource();n.buffer=noiseBuf();n.loop=true;const nf=AC.createBiquadFilter();nf.type="lowpass";nf.frequency.value=300;const ng=AC.createGain();ng.gain.value=.035;n.connect(nf);nf.connect(ng);ng.connect(breathG);n.start();nodes.push(n);
+  master.gain.linearRampToValueAtTime(1.3,now+4);
+  inst=AC.createGain();inst.gain.value=.8;inst.connect(dry);const isend=AC.createGain();isend.gain.value=.9;inst.connect(isend);isend.connect(dry.send);
+  /* the heart: everything below is locked to a slow pulse of 62 beats per minute */
+  nextBeat=now+1.2;beatN=0;flowI=0;
+  const sched=()=>{while(master&&nextBeat<AC.currentTime+.35){beat(nextBeat,beatN);nextBeat+=BEAT;beatN++}};
+  sched();timers.push(setInterval(sched,90));
+}
+/* soundtrack: "Global Tendencies Heartbeat" (Suno Pro, licensed), looped seamlessly */
+let MUS=null,musSrc=null,musDest=null;
+async function startAmbient(){
+  if(!MUS){const r=await fetch("g/heartbeat.mp3");MUS=await AC.decodeAudioData(await r.arrayBuffer())}
+  if(!soundOn)return;const now=AC.currentTime;
+  master=AC.createGain();master.gain.setValueAtTime(0,now);master.gain.linearRampToValueAtTime(1,now+3);master.connect(AC.destination);
+  musDest=AC.createMediaStreamDestination();master.connect(musDest);
+  musSrc=AC.createBufferSource();musSrc.buffer=MUS;musSrc.loop=true;musSrc.connect(master);musSrc.start(now)}
+function stopAmbient(){if(!master)return;const m=master,s=musSrc,now=AC.currentTime;m.gain.cancelScheduledValues(now);m.gain.setValueAtTime(m.gain.value,now);m.gain.linearRampToValueAtTime(0,now+1.5);
+  setTimeout(()=>{try{s.stop()}catch(e){}m.disconnect()},1700);master=null;musSrc=null;musDest=null}
+/* blood flow, as heard in a Doppler exam: a warm "uaaal" swell of filtered noise on every pulse */
+let NOISE=null;
+function noiseBuf(){if(NOISE)return NOISE;const sr=AC.sampleRate,n=sr*8,b=AC.createBuffer(1,n,sr),d=b.getChannelData(0),raw=new Float32Array(n+sr);let l=0;
+  for(let i=0;i<raw.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;raw[i]=l}
+  let m=0;for(let i=0;i<n;i++){const x=i<sr?raw[i]*(i/sr)+raw[i+n]*(1-i/sr):raw[i];d[i]=x;m=Math.max(m,Math.abs(x))}for(let i=0;i<n;i++)d[i]*=.5/m;return NOISE=b}
+function blood(t,lvl=1){const src=AC.createBufferSource();src.buffer=noiseBuf();src.playbackRate.value=.9+Math.random()*.1;
+  const u=AC.createBiquadFilter(),a=AC.createBiquadFilter(),gu=AC.createGain(),ga=AC.createGain(),out=AC.createGain(),lp=AC.createBiquadFilter();
+  u.type=a.type="bandpass";u.Q.value=a.Q.value=2.2;lp.type="lowpass";lp.frequency.value=900;
+  u.frequency.setValueAtTime(240,t);u.frequency.exponentialRampToValueAtTime(330,t+.18);
+  a.frequency.setValueAtTime(330,t+.08);a.frequency.exponentialRampToValueAtTime(520,t+.3);a.frequency.exponentialRampToValueAtTime(210,t+BEAT*.85);
+  gu.gain.setValueAtTime(0,t);gu.gain.linearRampToValueAtTime(.9,t+.1);gu.gain.exponentialRampToValueAtTime(.001,t+.45);
+  ga.gain.setValueAtTime(0,t+.06);ga.gain.linearRampToValueAtTime(1,t+.28);ga.gain.exponentialRampToValueAtTime(.001,t+BEAT*.92);
+  src.connect(u);src.connect(a);u.connect(gu);a.connect(ga);gu.connect(lp);ga.connect(lp);lp.connect(out);out.gain.value=.55*lvl;
+  out.connect(breathG);src.start(t);src.stop(t+BEAT);
+  const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(52,t);o.frequency.exponentialRampToValueAtTime(40,t+.4);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18*lvl,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+.55);o.connect(g);g.connect(dry);o.start(t);o.stop(t+.6);
+  const d=(t-AC.currentTime)*1000;timers.push(setTimeout(()=>{const b=$("breath");b.classList.remove("beat");void b.offsetWidth;b.classList.add("beat")},Math.max(0,d)))}
+/* whale song far away in a low register; calls and answers fall on fixed beats of a 16-beat cycle */
+function whale(t,pan,to){if(!master)return;const up=Math.random()<.55,from=to*(up?.8:1.2),dur=4+Math.random()*2.5;
+  const o=AC.createOscillator(),o2=AC.createOscillator(),v=AC.createOscillator(),vg=AC.createGain(),g=AC.createGain(),h=AC.createGain(),lp=AC.createBiquadFilter(),p=AC.createStereoPanner();
+  o.type="sine";o2.type="triangle";h.gain.value=.15;lp.type="lowpass";lp.frequency.value=700;p.pan.value=pan;
+  v.frequency.value=3.5+Math.random()*1.5;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(to*.01,t+dur*.7);v.connect(vg);vg.connect(o.frequency);vg.connect(o2.frequency);
+  [o,o2].forEach((x,i)=>{const m=i?2:1;x.frequency.setValueAtTime(from*m,t);x.frequency.exponentialRampToValueAtTime(to*m,t+dur*.6)});
+  o.connect(g);o2.connect(h);h.connect(g);g.connect(lp);lp.connect(p);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+dur*.4);g.gain.setValueAtTime(.045,t+dur*.65);g.gain.linearRampToValueAtTime(0,t+dur);
+  const w=AC.createGain();w.gain.value=.2;p.connect(w);w.connect(dry);const s=AC.createGain();s.gain.value=2.4;p.connect(s);s.connect(dry.send);
+  [o,o2,v].forEach(x=>{x.start(t);x.stop(t+dur+.1)})}
+/* slow sitar: one or two soft notes, always landing on the pulse, the highest voice of the piece */
+const SIT=[SA,SA*9/8,SA*5/4,SA*3/2,SA*5/3,SA*2,SA*9/4];
+const SITPAT=[[0,5],[0,3,4],[0,6],[0,4,3],[0,5,4],[0,2],[0,3],[0,1,0]];let sitI=0;
+function sitar(t){const ph=SITPAT[sitI++%SITPAT.length],lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1700;const o=out(-.25+Math.random()*.5,.2,1.5);lp.connect(o.g);
+  ph.slice(1).forEach((d,k)=>{const f=SIT[d],prev=SIT[ph[k]||d],meend=k>0&&Math.random()<.5;pluck(ks(meend?prev:f,5,{bright:.55,decay:.9982,buzz:.9}),t+k*BEAT*2,{rate:meend?f/prev:1,bendFrom:meend?1:0,dest:lp})})}
+/* sea waves: deep, soft swells with no hiss */
+function wave(t,size=1){const dur=BEAT*(4+size*2),src=AC.createBufferSource();src.buffer=noiseBuf();src.loop=true;src.loopStart=0;
+  const lp=AC.createBiquadFilter(),lp2=AC.createBiquadFilter(),g=AC.createGain(),p=AC.createStereoPanner();lp.type=lp2.type="lowpass";lp.Q.value=lp2.Q.value=.5;
+  const pk=t+BEAT*(1.4+size*.5);lp.frequency.setValueAtTime(160,t);lp.frequency.linearRampToValueAtTime(520,pk);lp.frequency.linearRampToValueAtTime(170,t+dur);lp2.frequency.value=650;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32*size,pk);g.gain.linearRampToValueAtTime(0,t+dur);
+  p.pan.setValueAtTime((Math.random()*2-1)*.4,t);src.connect(lp);lp.connect(lp2);lp2.connect(g);g.connect(p);p.connect(dry);const s2=AC.createGain();s2.gain.value=.35;p.connect(s2);s2.connect(dry.send);
+  src.start(t,Math.random()*4);src.stop(t+dur+.1)}
+/* a calm human breath: inhale over 3 pulses, exhale over 4 */
+function breath(t){const src=AC.createBufferSource();src.buffer=noiseBuf();src.loop=true;src.playbackRate.value=2.2;
+  const bp=AC.createBiquadFilter(),g=AC.createGain();bp.type="bandpass";bp.Q.value=1.4;const inE=t+BEAT*3,exS=inE+BEAT*.3,end=exS+BEAT*4;
+  bp.frequency.setValueAtTime(900,t);bp.frequency.linearRampToValueAtTime(1500,inE);bp.frequency.setValueAtTime(1100,exS);bp.frequency.linearRampToValueAtTime(600,end);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+BEAT*2.2);g.gain.exponentialRampToValueAtTime(.002,inE);g.gain.exponentialRampToValueAtTime(.09,exS+BEAT*.8);g.gain.exponentialRampToValueAtTime(.0001,end);
+  src.connect(bp);bp.connect(g);g.connect(dry);const s=AC.createGain();s.gain.value=.35;g.connect(s);s.connect(dry.send);src.start(t);src.stop(end+.1)}
+/* distant seagulls: short falling cries, two to four in a row */
+function gull(t,pan){const n=2+Math.floor(Math.random()*3);for(let k=0;k<n;k++){const st=t+k*(.32+Math.random()*.12),d=.28+Math.random()*.1,f=1500+Math.random()*500;
+  const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),bp=AC.createBiquadFilter(),p=AC.createStereoPanner();o.type="sawtooth";o2.type="sine";bp.type="bandpass";bp.frequency.value=2200;bp.Q.value=2.5;p.pan.value=pan;
+  o.frequency.setValueAtTime(f*.85,st);o.frequency.linearRampToValueAtTime(f*1.12,st+d*.25);o.frequency.exponentialRampToValueAtTime(f*.62,st+d);o2.frequency.value=7;const vg=AC.createGain();vg.gain.value=f*.02;o2.connect(vg);vg.connect(o.frequency);
+  g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(.018,st+.03);g.gain.exponentialRampToValueAtTime(.0005,st+d);o.connect(bp);bp.connect(g);g.connect(p);
+  p.connect(dry);const s=AC.createGain();s.gain.value=2.2;p.connect(s);s.connect(dry.send);o.start(st);o.stop(st+d+.05);o2.start(st);o2.stop(st+d+.05)}}
+/* heartbeat: a deep, muffled "lub-dub" */
+function heart(t,lvl=1){[[0,1,58,40,.5],[.3,.62,64,46,.42]].forEach(([dt,a,f0,f1,d])=>{const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=140;
+  o.frequency.setValueAtTime(f0,t+dt);o.frequency.exponentialRampToValueAtTime(f1,t+dt+.25);o2.frequency.setValueAtTime(f0*1.5,t+dt);o2.frequency.exponentialRampToValueAtTime(f1*1.5,t+dt+.2);
+  const g2=AC.createGain();g2.gain.value=.3;o2.connect(g2);g2.connect(lp);o.connect(lp);lp.connect(g);
+  g.gain.setValueAtTime(0,t+dt);g.gain.linearRampToValueAtTime(.6*a*lvl,t+dt+.015);g.gain.exponentialRampToValueAtTime(.0001,t+dt+d);g.connect(dry);
+  [o,o2].forEach(x=>{x.start(t+dt);x.stop(t+dt+d+.05)})});
+  const dd=(t-AC.currentTime)*1000;timers.push(setTimeout(()=>{const b=$("breath");b.classList.remove("beat");void b.offsetWidth;b.classList.add("beat")},Math.max(0,dd)))}
+/* clock: a soft wooden tick-tock on every half pulse */
+function tick(t,tock){const o=AC.createOscillator(),g=AC.createGain(),bp=AC.createBiquadFilter(),p=AC.createStereoPanner();o.type="triangle";o.frequency.value=tock?1250:1700;bp.type="bandpass";bp.frequency.value=tock?1250:1700;bp.Q.value=6;p.pan.value=tock?.25:-.25;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(tock?.05:.06,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.045);o.connect(bp);bp.connect(g);g.connect(p);p.connect(dry);const sx=AC.createGain();sx.gain.value=.15;p.connect(sx);sx.connect(dry.send);o.start(t);o.stop(t+.06)}
+/* atabaque: clean hand drum, bass, open tone and a light slap */
+function drum(t,type,v=1){const f={B:[100,72,.5,.5],O:[220,196,.38,.34],S:[340,310,.14,.16]}[type],o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=type==="S"?2200:1000;
+  o.frequency.setValueAtTime(f[0],t);o.frequency.exponentialRampToValueAtTime(f[1],t+.1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(f[3]*v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+f[2]);
+  o.connect(lp);lp.connect(g);g.connect(inst);o.start(t);o.stop(t+f[2]+.05);
+  if(type!=="B"){const o2=AC.createOscillator(),g2=AC.createGain();o2.frequency.value=f[0]*2.3;g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(f[3]*.18*v,t+.003);g2.gain.exponentialRampToValueAtTime(.0001,t+.06);o2.connect(g2);g2.connect(inst);o2.start(t);o2.stop(t+.08)}}
+const ATAB=["B..O","..O.","B..O",".OS."];
+/* sitar arpeggios: chord tones rising and falling in eighth notes, locked to the heart */
+const SR=r=>SA*2*r;
+const ARP=[[1,5/4,3/2,2],[9/8,3/2,5/3,9/4],[5/4,3/2,2,5/2],[3/4*2,1*2,9/8*2,3/2*2].map(x=>x/2)];
+const ARPSEQ=[0,1,2,3,2,1,0,1];
+function sitarBar(t,bar){const ch=ARP[bar%4],lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2400;const pan=Math.sin(bar*.7)*.35,pp=AC.createStereoPanner();pp.pan.value=pan;lp.connect(pp);pp.connect(inst);
+  ARPSEQ.forEach((k,i)=>{const f=SR(ch[k]),accent=i===0||i===4;pluck(ks(f,3.5,{bright:.55,decay:.998,buzz:.8}),t+i*BEAT/2,{vol:1,dest:(()=>{const g=AC.createGain();g.gain.value=accent?.2:.13;g.connect(lp);return g})()})})}
+/* harp: only a slow, low rolled chord every two bars, on the same chord as the sitar, to warm the harmony */
+function harp(t,bar){const ch=ARP[bar%4],notes=[ch[0]/2,ch[2]/2,ch[0],ch[1]].map(r=>SA*r);
+  notes.forEach((f,k)=>pluck(ks(f,5,{bright:.3,decay:.9988,buzz:0}),t+k*.11,{pan:-.3+k*.2,vol:.09,wet:1.6}))}
+/* the breath: every 8 pulses the instruments swell in (4 pulses) and settle out (4 pulses) */
+function breathe(t){inst.gain.setValueAtTime(.62,t);inst.gain.linearRampToValueAtTime(1.05,t+BEAT*4);inst.gain.linearRampToValueAtTime(.62,t+BEAT*8)}
+function beat(t,n){const c=n%16,cyc=Math.floor(n/16);
+  heart(t,c%4===0?1:.85);tick(t,false);tick(t+BEAT/2,true);
+  if(c%8===0)breathe(t);
+  [...ATAB[n%4]].forEach((x,k)=>{if(x!==".")drum(t+k*BEAT/4,x,n%4===0&&k===0?1:.85)});
+  if(n%4===0)sitarBar(t,Math.floor(n/4));
+  if(n%8===0)harp(t,Math.floor(n/4));
+  if(c===0)wave(t,1);if(c===5)wave(t,.6);if(c===10)wave(t,.85);
+  if(c===4&&cyc%2===0)whale(t,-.6,SA/2);if(c===10&&cyc%2===0)whale(t,.6,SA*3/4);if(c===12&&cyc%2===1)whale(t,.2,SA/2*9/8);}
+function cascade(){}
+/* where is the event relative to the camera? -> stereo pan and distance */
+function place(lat,lng){if(lat==null)return{pan:0,near:1};const c=G.pointOfView(),r=Math.PI/180;
+  const dl=(lng-c.lng)*r,a=Math.cos(lat*r),cosAng=Math.sin(c.lat*r)*Math.sin(lat*r)+Math.cos(c.lat*r)*a*Math.cos(dl);
+  return{pan:Math.max(-1,Math.min(1,a*Math.sin(dl)*1.2)),near:cosAng>0?1:.35}}
+function bowl(m,pan,near){const now=AC.currentTime,f=BOWLF[Math.max(0,Math.min(5,Math.round(5-(m-5.5)*5)))],o=out(pan,(.06+Math.min(.06,(m-5.5)*.05))*near,near<1?1.6:1);
+  [[1,1,14],[2.76,.5,9],[5.4,.28,6],[8.93,.14,4]].forEach(([ratio,amp,dec])=>[0,1.2+Math.random()*1.5].forEach((beat,j)=>{const x=AC.createOscillator(),g=AC.createGain();x.frequency.value=f*ratio+beat;
+    g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(amp*(j?.6:1),now+.015);g.gain.exponentialRampToValueAtTime(.0001,now+dec);x.connect(g);g.connect(o.g);x.start(now);x.stop(now+dec+.1)}))}
+/* events stay silent so the music stays calm; only strong quakes add a soft low bowl from their side of the planet */
+function ping(m=5,lat,lng){return;if(!soundOn||!master||m<5.5)return;const now=AC.currentTime;if(now-lastNote<3)return;lastNote=now;const {pan,near}=place(lat,lng);bowl(m,pan,near*.6)}
+const bowlAt=(m,lat,lng)=>ping(m,lat,lng);
+function sweep(down){return;if(!soundOn||!master)return;const now=AC.currentTime;
+  if(down){pluck(ks(SA/2,7,{bright:.5,decay:.9994,buzz:1}),now+.4,{vol:.22,wet:1.2})}}
+$("bSound").onclick=async()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();await AC.resume()}catch(x){return}
+  soundOn=!soundOn;window.__snd=soundOn;$("bSound").textContent=t(soundOn?"mute":"unmute");$("bSound").classList.toggle("on",soundOn);$("breath").classList.toggle("on",soundOn);$("breath").style.animationDuration=(8*60/63)+"s";clearInterval(ambT);
+  if(soundOn){startAmbient();toast(t("snd1"),6000);
+    }else stopAmbient()};
+
+/* ---------- replay ---------- */
+let replaying=false,rpTimer=null;
+function replay(sec=24,done){
+  if(replaying)return stopReplay();
+  replaying=true;$("bReplay").classList.add("on");$("clock").classList.add("on");
+  const ev=[...(ON.quake?DATA.quakes.map(e=>({...e,k:"q"})):[]),...DATA.events.filter(e=>ON[CATL[e.cat]]).map(e=>({lat:e.lat,lon:e.lon,t:Date.parse(e.date),cat:e.cat,k:"e"})),...(ON.health?HEALTH.items.map(h=>({lat:h.lat,lon:h.lon,t:Date.parse(h.date),k:"h"})):[])].filter(e=>e.t).sort((a,b)=>a.t-b.t);
+  const end=DATA.quakes[0].t,start=end-7*864e5,list=ev.filter(e=>e.t>=start&&e.t<=end);
+  G.ringsData([]);G.pointOfView({lat:5,lng:150,altitude:recAlt||altD()-.1},1500);G.controls().autoRotate=true;G.controls().autoRotateSpeed=1.6;
+  const t0=performance.now();let i=0,live=[];
+  const step=()=>{const p=Math.min(1,(performance.now()-t0)/(sec*1000)),now=start+p*(end-start);
+    $("clockT").textContent=new Date(now).toLocaleString(loc(),{weekday:"short",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});$("barI").style.width=p*100+"%";
+    let add=false;while(i<list.length&&list[i].t<=now){const e=list[i++];const c=e.k==="q"?qColor(e.m):e.k==="h"?lc("health"):lc(CATL[e.cat]);live.push({lat:e.lat,lng:e.lon,c,r:e.k==="q"?2.5+(e.m-4.5)*4:4,sp:2+(e.m||5)-4.5,rp:700});add=true;ping(e.m||5,e.lat,e.lon);glow(e.lat,e.lon,c,2600)}
+    if(add){live=live.slice(-40);G.ringsData(live)}
+    if(p<1&&replaying)rpTimer=requestAnimationFrame(step);else{stopReplay();done&&done()}};
+  rpTimer=requestAnimationFrame(step);
+}
+function stopReplay(){replaying=false;cancelAnimationFrame(rpTimer);$("bReplay").classList.remove("on");$("clock").classList.remove("on");G.controls().autoRotateSpeed=.35;G.ringsData(baseRings())}
+$("bReplay").onclick=()=>replay();
+
+/* ---------- local card ---------- */
+const hav=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+function openCard(html){clearLocal();$("card").classList.remove("cside");fitGlobe();$("card").innerHTML=html;$("card").classList.add("on");const c=$("cClose");if(c){c.onclick=closeCard;c.focus()}}
+function closeCard(){const side=$("card").classList.contains("cside");$("card").classList.remove("on");if(side){clearLocal();setTimeout(()=>{$("card").classList.remove("cside");fitGlobe()},250)}}
+/* the places listed in the card blink on the globe, linked to the clicked spot by a line */
+let LOCG=[];
+function clearLocal(){if(!LOCG.length&&!clearLocal.on)return;clearLocal.on=false;G.htmlElementsData([]);LOCG.forEach(id=>delete GLOW[id]);LOCG=[];refreshGlow();
+  if(!replaying)G.ringsData(baseRings());G.arcsData(ON.routes?ROUTES:[])}
+function showLocal(lat,lng,items){clearLocal.on=true;
+  const rings=[{lat,lng,c:"#3fb6f0",r:2.6,sp:1.6,rp:1100}];
+  items.forEach(e=>{rings.push({lat:e.lat,lng:e.lng,c:e.c,r:3.4,sp:3.2,rp:650});rings.push({lat:e.lat,lng:e.lng,c:e.c,r:1.2,sp:1.2,rp:650})});
+  G.ringsData([...(replaying?[]:baseRings()),...rings]);
+  const arcs=items.map(e=>({startLat:lat,startLng:lng,endLat:e.lat,endLng:e.lng,dash:.22,gap:.1,time:1600,col:[rgba(e.c,.25),rgba(e.c,.95)],name:e.n}));
+  G.arcsData([...(ON.routes?ROUTES:[]),...arcs]);
+  items.forEach(e=>{const f=countryAt(e.lat,e.lng);if(f&&!LOCG.includes(f.id)){GLOW[f.id]={c:e.c,until:performance.now()+36e5};LOCG.push(f.id)}});refreshGlow();
+  G.htmlElementsData([{lat,lng,c:"#3fb6f0",me:1},...items]).htmlLat(d=>d.lat).htmlLng(d=>d.lng).htmlAltitude(.03).htmlElement(d=>{const el=document.createElement("div");el.className="blink"+(d.me?" me":"");el.style.setProperty("--c",d.c);el.innerHTML="<i></i>";return el});
+  G.pointOfView({lat,lng,altitude:innerWidth<760?1.9:1.45},1200)}
+/* plain-language alert for each event, always pointing to the official source */
+function alertOf(e){if(e.k==="g")return e.gk==="sea"?{tag:t("aSea"),src:e.src,msg:t("aSeaM"),col:"#c98bff"}:{tag:t("aGeo"),src:e.src,msg:t("aGeoM"),col:"#c98bff"};
+  if(e.k==="h")return{tag:t("aHealth"),src:"OMS · WHO",msg:t("aHealthM"),col:"#ff5c8a"};
+  if(e.k==="q")return e.m>=6?{tag:t("aQuakeS"),src:"USGS",msg:t("aQuakeM"),col:"#ff4d6d"}:{tag:t("aQuake"),src:"USGS",msg:t("aQuakeM"),col:"#ffb03b"};
+  if(e.k==="storm")return{tag:t("aStorm"),src:"NASA EONET",msg:t("aEvM"),col:"#ffb03b"};
+  if(e.k==="fire")return{tag:t("aFire"),src:"NASA EONET",msg:t("aEvM"),col:"#ffb03b"};
+  return{tag:t("aIce"),src:"NASA EONET",msg:t("aIceM"),col:"#8ea6c8"}}
+let LATV=null;
+function latamKm(lat,lng){if(!FEATS.length)return 1e9;const f=countryAt(lat,lng);if(f&&LATAM.has(f.id))return 0;
+  if(!LATV){LATV=[];FEATS.filter(f=>LATAM.has(f.id)).forEach(f=>f.polys.forEach(p=>p[0].forEach(([x,y],i)=>{if(i%2===0)LATV.push([y,x])})))}
+  let m=1e9;for(const[y,x]of LATV){const d=hav(lat,lng,y,x);if(d<m)m=d}return m}
+function local(lat,lng){
+  const near=[...DATA.quakes.map(e=>({n:`${t("quakeS")} M${e.m.toFixed(1)} · ${e.p}`,km:hav(lat,lng,e.lat,e.lon),c:qColor(e.m),lat:e.lat,lng:e.lon,k:"q",m:e.m})),...DATA.events.map(e=>({n:e.title,km:hav(lat,lng,e.lat,e.lon),c:lc(CATL[e.cat]),lat:e.lat,lng:e.lon,k:CATL[e.cat]})),...HEALTH.items.map(h=>({n:`${h.n[LI[L]]} · ${h.where}`,km:hav(lat,lng,h.lat,h.lon),c:lc("health"),lat:h.lat,lng:h.lon,k:"h",url:h.url})),...GEO.items.map(g=>({n:`${g.where[LI[L]]} · ${g.n[LI[L]]}`,km:hav(lat,lng,g.lat,g.lon),c:lc("geo"),lat:g.lat,lng:g.lon,k:"g",gk:g.k,src:g.src,url:g.url}))].filter(e=>e.km<=1500).sort((a,b)=>a.km-b.km);
+  const pl=ENERGY.filter(e=>hav(lat,lng,e[4],e[5])<=1500),mw=pl.reduce((s,e)=>s+e[3],0);
+  openCard(`<h3>${esc(t("here"))}</h3><div class="co">${lat.toFixed(2)}°, ${lng.toFixed(2)}° · ${esc(t("reading"))}</div>
+  <div class="kp"><div><b style="color:var(--neon)">${near.length}</b><span>${esc(t("near"))}</span></div><div><b style="color:#ffd23f">${pl.length}</b><span>${esc(t("plants"))}</span></div><div><b style="color:#4da3ff">${Math.round(mw).toLocaleString(loc())}</b><span>${esc(t("mw"))}</span></div></div>
+  ${near.length?`<div class="alerts">${near.slice(0,6).map((e,i)=>{const A=alertOf(e),d=latamKm(e.lat,e.lng);
+    return `<div class="al gol" data-k="${i}" style="--c:${A.col}"><div class="alh"><span class="tag">${esc(A.tag)}</span><span class="src">${esc(A.src)}</span></div><div class="aln" style="color:${e.c}">${esc(e.n)}</div><div class="ald">${esc(A.msg)}${e.url?` <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(t(e.k==="h"?"aLink":"aSrc"))}</a>`:""}</div><div class="all">${esc(d<1?t("inLatam"):t("toLatam").replace("{km}",Math.round(d).toLocaleString(loc())))}</div></div>`}).join("")}</div>`:`<p>${esc(t("none"))}</p>`}
+  <div class="row"><button id="cShot">${esc(t("shot"))}</button><button id="cClose">${esc(t("close"))}</button></div>`);
+  $("cShot").onclick=()=>{closeCard();setTimeout(shot,350)};
+  const items=near.slice(0,6);$("card").classList.add("cside");fitGlobe();showLocal(lat,lng,items);
+  $("card").querySelectorAll(".gol").forEach(li=>li.onclick=ev=>{if(ev.target.tagName==="A")return;const e=items[+li.dataset.k];G.pointOfView({lat:e.lat,lng:e.lng,altitude:innerWidth<760?1.6:1.15},900)});
+}
+G.onGlobeClick(({lat,lng})=>{G.controls().autoRotate=false;local(lat,lng)});
+G.onPolygonClick((p,ev,{lat,lng})=>{G.controls().autoRotate=false;local(lat,lng)});
+G.onPointClick(d=>{G.controls().autoRotate=false;local(d.lat,d.lng)});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeCard()});
+
+/* ---------- help ---------- */
+const ic=p=>`<svg viewBox="0 0 44 44" fill="none" stroke="#3fb6f0" stroke-width="1.6"><circle cx="22" cy="22" r="20" stroke="rgba(110,170,255,.35)"/>${p}</svg>`;
+function help(){openCard(`<h3>${esc(t("hT"))}</h3><div class="co">${esc(t("title"))}</div><div class="steps">
+ <div>${ic('<circle cx="22" cy="22" r="9"/><path d="M13 22h18M22 13c4 5 4 13 0 18M22 13c-4 5-4 13 0 18"/>')}<p style="margin:0"><b>${esc(t("h1"))}</b><span>${esc(t("h1d"))}</span></p></div>
+ <div>${ic('<rect x="13" y="14" width="18" height="4" rx="2"/><rect x="13" y="20" width="18" height="4" rx="2"/><rect x="13" y="26" width="18" height="4" rx="2"/>')}<p style="margin:0"><b>${esc(t("h2"))}</b><span>${esc(t("h2d"))}</span></p></div>
+ <div>${ic('<circle cx="22" cy="20" r="4"/><path d="M22 30c-6-6-8-9-8-11a8 8 0 0 1 16 0c0 2-2 5-8 11z"/>')}<p style="margin:0"><b>${esc(t("h3"))}</b><span>${esc(t("h3d"))}</span></p></div>
+ <div>${ic('<circle cx="22" cy="22" r="9"/><path d="M22 16v6l4 3"/>')}<p style="margin:0"><b>${esc(t("h4"))}</b><span>${esc(t("h4d"))}</span></p></div>
+ <div>${ic('<path d="M22 27V14M17 19l5-5 5 5M14 26v4h16v-4"/>')}<p style="margin:0"><b>${esc(t("h5"))}</b><span>${esc(t("h5d"))}</span></p></div>
+ </div><div class="row"><button id="cClose" style="border-color:var(--neon)">${esc(t("hGo"))}</button></div>`)}
+$("bHelp").onclick=help;
+
+/* ---------- capture & record ---------- */
+function toast(s,ms=2600){$("toast").textContent=s;$("toast").classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").classList.remove("on"),ms)}
+const glc=()=>G.renderer().domElement;
+function brand(ctx,w,h){
+  const g=ctx.createLinearGradient(0,h*.72,0,h);g.addColorStop(0,"rgba(3,8,20,0)");g.addColorStop(1,"rgba(3,8,20,.92)");ctx.fillStyle=g;ctx.fillRect(0,h*.72,w,h*.28);
+  const s=Math.max(12,w/60);  ctx.fillStyle="#e8f1ff";ctx.font=`300 ${s*1.9}px Sora,sans-serif`;ctx.fillText(t("title"),s*1.6,h-s*1.6);
+  ctx.fillStyle="#8ea6c8";ctx.font=`400 ${s*.8}px Inter,sans-serif`;const r="globaltendencies.app";ctx.fillText(r,w-ctx.measureText(r).width-s*1.6,h-s*1.6);
+}
+async function saveFile(name,blob){
+  try{const d=await window.claude?.use?.("downloads");if(d){await d.save({filename:name,data:blob});toast(t("saved"));return}}catch(x){}
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();toast(t("saved"))}catch(x){}
+}
+function shot(){
+  const src=glc(),c=document.createElement("canvas");c.width=src.width;c.height=src.height;const x=c.getContext("2d");x.drawImage(src,0,0);brand(x,c.width,c.height);
+  c.toBlob(b=>{const u=URL.createObjectURL(b);openCard(`<h3>${esc(t("shotT"))}</h3><div class="co">#GlobalTendencies · globaltendencies.app</div><img src="${u}" alt=""><div class="row"><button id="sv">${esc(t("save"))}</button><button id="cClose">${esc(t("close"))}</button></div>`);
+    $("sv").onclick=()=>saveFile("global-tendencies.png",b)},"image/png");
+}
+$("bShot").onclick=shot;
+/* ---------- social video: ready to post (9:16 or 1:1, AAC when the browser can, music faded in/out) ---------- */
+let recAlt=null;const FMT={v:{w:1080,h:1920},s:{w:1080,h:1080}};
+function brandV(x,w,h){
+  const top=x.createLinearGradient(0,0,0,h*.2);top.addColorStop(0,"rgba(3,8,20,.95)");top.addColorStop(1,"rgba(3,8,20,0)");x.fillStyle=top;x.fillRect(0,0,w,h*.2);
+  const bot=x.createLinearGradient(0,h*.74,0,h);bot.addColorStop(0,"rgba(3,8,20,0)");bot.addColorStop(1,"rgba(3,8,20,.95)");x.fillStyle=bot;x.fillRect(0,h*.74,w,h*.26);
+  const s=w/22;x.textAlign="center";
+  const y0=h*(h>w?.085:.1);x.fillStyle="#e8f1ff";x.font=`300 ${s*1.55}px Sora,sans-serif`;x.fillText("Global Tendencies",w/2,y0);
+  x.fillStyle="#3fb6f0";x.fillRect(w/2-s*1.2,y0+s*.55,s*2.4,Math.max(2,s*.07));
+  x.fillStyle="#8ea6c8";x.font=`400 ${s*.6}px Inter,sans-serif`;x.fillText(t("replayL"),w/2,h-s*2.3);
+  x.fillStyle="#e8f1ff";x.font=`500 ${s*.72}px Inter,sans-serif`;x.fillText("globaltendencies.app",w/2,h-s*1.2);x.textAlign="left"}
+$("bRec").onclick=()=>{
+  if($("bRec").classList.contains("on"))return;
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast(t("noRec"));return}
+  openCard(`<h3>${esc(t("fmtT"))}</h3><div class="row" style="flex-wrap:wrap"><button id="fV">${esc(t("fmtV"))}</button><button id="fS">${esc(t("fmtS"))}</button><button id="cClose">${esc(t("close"))}</button></div>`);
+  $("fV").onclick=()=>{closeCard();recordSocial("v")};$("fS").onclick=()=>{closeCard();recordSocial("s")}};
+async function recordSocial(k){
+  const DUR=15,{w,h}=FMT[k],src=glc(),c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");
+  const vs=c.captureStream(30);
+  /* music for the video: its own source, independent of the speakers, with a soft fade in and out */
+  let aSrc=null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();await AC.resume();
+    if(!MUS){const r=await fetch("g/heartbeat.mp3");MUS=await AC.decodeAudioData(await r.arrayBuffer())}
+    const d=AC.createMediaStreamDestination(),g=AC.createGain(),n=AC.currentTime+1.3;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(1,n+.8);g.gain.setValueAtTime(1,n+DUR-1.8);g.gain.linearRampToValueAtTime(0,n+DUR-.1);
+    aSrc=AC.createBufferSource();aSrc.buffer=MUS;aSrc.connect(g);g.connect(d);aSrc.start(n,(musSrc?0:Math.random()*120));aSrc.stop(n+DUR+.5);d.stream.getAudioTracks().forEach(tr=>vs.addTrack(tr))}catch(e){}
+  const type=["video/mp4;codecs=avc1.640028,mp4a.40.2","video/mp4;codecs=avc1,mp4a.40.2","video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"].find(m=>MediaRecorder.isTypeSupported(m))||"";
+  let rec;try{rec=new MediaRecorder(vs,type?{mimeType:type,videoBitsPerSecond:8e6,audioBitsPerSecond:192e3}:{})}catch(e){toast(t("noRec"));return}
+  const chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);let on=true;
+  /* bring the camera closer so the planet fills the frame, then put it back */
+  const alt0=G.pointOfView().altitude;recAlt=k==="v"?1.75:1.9;
+  const draw=()=>{if(!on)return;x.fillStyle="#03060f";x.fillRect(0,0,w,h);
+    const sw=src.width,sh=src.height,side=Math.min(sw,sh)*.98,sx=(sw-side)/2,sy=(sh-side)/2,dw=w*1.04,dy=(h-dw)/2;
+    x.drawImage(src,sx,sy,side,side,(w-dw)/2,dy,dw,dw);
+    const f=dw*.16,g1=x.createLinearGradient(0,dy,0,dy+f);g1.addColorStop(0,"#03060f");g1.addColorStop(1,"rgba(3,6,15,0)");x.fillStyle=g1;x.fillRect(0,dy-2,w,f+2);
+    const g2=x.createLinearGradient(0,dy+dw-f,0,dy+dw);g2.addColorStop(0,"rgba(3,6,15,0)");g2.addColorStop(1,"#03060f");x.fillStyle=g2;x.fillRect(0,dy+dw-f,w,f+2);
+    brandV(x,w,h);requestAnimationFrame(draw)};draw();
+  rec.onstop=()=>{on=false;recAlt=null;G.pointOfView({...G.pointOfView(),altitude:alt0},1200);
+    const mt=rec.mimeType||type||"video/webm",b=new Blob(chunks,{type:mt}),ext=mt.includes("mp4")?"mp4":"webm",u=URL.createObjectURL(b);
+    openCard(`<h3>${esc(t("recT"))}</h3><div class="co">#GlobalTendencies · globaltendencies.app</div><video src="${u}" controls autoplay loop playsinline style="width:100%;max-height:60vh;border-radius:10px;margin-bottom:12px;background:#000"></video><div class="row"><button id="sv">${esc(t("dl"))}</button><button id="cClose">${esc(t("close"))}</button></div>`);
+    $("sv").onclick=()=>saveFile("global-tendencies-"+(k==="v"?"vertical":"quadrado")+"."+ext,b);$("bRec").classList.remove("on")};
+  $("bRec").classList.add("on");toast(t("recOn"),DUR*1000);
+  setTimeout(()=>{rec.start(500);if(replaying)stopReplay();replay(DUR+2,()=>{});setTimeout(()=>rec.state!=="inactive"&&rec.stop(),DUR*1000)},1300);
+}
+$("bShorts").onclick=()=>{const u="https://globaltendencies.app/radar.html";if(/globaltendencies\.app$/.test(location.hostname))location.href="radar.html";else window.open(u,"_blank","noopener")};
+$("bSide").onclick=()=>{$("feed").classList.remove("open");$("side").classList.toggle("open")};
+$("bFeed").onclick=()=>{if(innerWidth<1000)$("side").classList.remove("open");$("feed").classList.toggle("open")};
+
+/* ambient news pulse: a recent event lights its country every few seconds */
+setInterval(()=>{if(replaying||!DATA||document.hidden)return;const pool=[...(ON.quake?DATA.quakes.slice(0,40).map(e=>({lat:e.lat,lng:e.lon,c:qColor(e.m)})):[]),...(ON.health?HEALTH.items.map(h=>({lat:h.lat,lng:h.lon,c:lc("health")})):[]),...(ON.geo?GEO.items.map(g=>({lat:g.lat,lng:g.lon,c:lc("geo")})):[]),...DATA.events.filter(e=>ON[CATL[e.cat]]).map(e=>({lat:e.lat,lng:e.lon,c:lc(CATL[e.cat])}))];
+  const e=pool[Math.floor(Math.random()*pool.length)];if(e)glow(e.lat,e.lng,e.c,3600)},4200);
+/* ---------- intro ---------- */
+$("enter").onclick=()=>{$("intro").classList.add("gone");if(!window.__snd)$("bSound").click();setTimeout(()=>{try{$("vid").pause()}catch(x){}},1200);
+  let seen=false;try{seen=localStorage.getItem("gt-help")==="1";localStorage.setItem("gt-help","1")}catch(x){}
+  if(!seen)setTimeout(help,1300)};
+paintLang();
+boot();
+}
 </script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 </body>
