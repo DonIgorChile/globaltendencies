@@ -120,6 +120,55 @@ footer{padding-top:24px;display:flex;flex-direction:column;gap:10px;font-size:.8
 .yt-cap{display:flex;flex-wrap:wrap;gap:8px}
 @keyframes rise{from{transform:translateY(6px)}to{transform:none}}
 </style>
+<style>
+/* Axis edition (from 2027-01-01): shown only when the edition carries "axis" */
+body.ax{overflow-x:clip}
+body.ax #strip,body.ax #what,body.ax .r-cta{display:none}
+.ax-s{width:100vw;margin-left:calc(50% - 50vw);padding-block:48px}
+.ax-s>.in{max-width:1080px;margin:0 auto;padding-inline:20px;box-sizing:border-box}
+.ax-s *{min-width:0}
+.ax-s h2{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 10px}
+.ax-s h3{font-family:var(--display);font-stretch:86%}
+.ax-s p{margin:0 0 12px;max-width:66ch;font-size:17px}
+.ax-s .cap{font-size:15px;color:#AFBED2;margin:10px 0 0}
+.ax-lead{background:#0F2C4F}
+.ax-lead .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:end}
+.ax-lead .in.solo{grid-template-columns:minmax(0,1fr)}
+.ax-lead h1{font-family:var(--display);font-stretch:86%;font-size:clamp(33px,5.2vw,54px);line-height:1.03;font-weight:800;margin:0 0 16px;text-wrap:balance}
+.ax-lead p{font-size:19px}
+.ax-do{border-top:3px solid #F2C15B;padding-top:14px;margin-top:22px}
+.ax-do h3{font-size:19px;margin:0 0 6px;color:#F2C15B}.ax-do p{margin:0;font-size:17px}
+.ax-steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;height:300px}
+.ax-steps div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.ax-steps i{display:block;background:#3FB6F0;border-radius:4px 4px 0 0;min-height:4px}
+.ax-steps div:last-child i{background:#F0905A}
+.ax-steps strong{font:800 clamp(24px,4.4vw,46px)/1 var(--display);font-stretch:80%;margin-bottom:8px}
+.ax-steps small{font:500 14px/1.3 var(--display);color:#AFBED2;padding-top:9px;min-height:48px}
+.ax-sig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;margin-top:26px}
+.ax-sig article{border-top:1px solid #2A4164;padding-block:20px 24px}
+.ax-sig .tag{display:inline-block;color:#0A1424;font:700 15px/1.5 var(--display);padding:3px 11px;border-radius:4px;margin-bottom:10px}
+.ax-sig h3{font-size:22px;line-height:1.18;margin:0 0 8px}
+.ax-sig .m{color:#F2C15B;margin:0}
+.ax-fr{background:#0F1D33}
+.ax-fr .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:center}
+.ax-fr .big{font:800 clamp(52px,8vw,88px)/.95 var(--display);font-stretch:78%;color:#F0905A;margin:0 0 10px}
+.ax-fr svg{display:block;width:100%;height:280px;overflow:visible}
+.ax-fr svg text{font:600 15px var(--display);fill:#EDF2F8}.ax-fr svg .d{fill:#AFBED2;font-weight:500;font-size:14px}
+.ax-mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px;margin-top:26px}
+.ax-mk h3{font-size:22px;margin:0 0 4px}.ax-mk .v{font:800 44px/1 var(--display);font-stretch:80%;margin:0 0 14px}
+.ax-bar{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px;font:600 15px var(--display)}
+.ax-bar div{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.ax-bar i{height:34px;border-radius:3px;flex:0 1 auto}
+.ax-op{margin-top:30px;border-top:3px solid #F2C15B;padding-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 44px}
+.ax-op h3{font-size:20px;margin:0 0 6px}
+.ax-cta{background:#F2C15B;color:#0A1424;padding-block:40px}
+.ax-cta .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.ax-cta p{margin:0}
+.ax-cta a{background:#0A1424;color:#fff;text-decoration:none;font:700 17px var(--display);padding:14px 22px;border-radius:6px}
+.ax-rad{margin:44px 0 0}
+@media(max-width:780px){.ax-lead .in,.ax-fr .in{grid-template-columns:minmax(0,1fr);gap:28px}.ax-steps{height:230px}}
+@media(max-width:700px){.ax-sig,.ax-mk,.ax-op{grid-template-columns:minmax(0,1fr)}.ax-mk,.ax-op{gap:26px}}
+</style>
 </head>
 <body>
 
@@ -149,6 +198,7 @@ footer{padding-top:24px;display:flex;flex-direction:column;gap:10px;font-size:.8
     <div class="help" id="help" hidden></div>
   </header>
 
+  <div id="axis"></div>
   <nav class="strip" id="strip" aria-label="Risk levels"></nav>
   <aside class="gt-what" id="what"></aside>
   <main id="main"><p class="status" id="status">…</p></main>
@@ -209,6 +259,48 @@ function fmtDate(d,l){const loc={pt:"pt-BR",es:"es-CL",en:"en-GB",zh:"zh-CN"}[l]
   try{return new Date(d+"T12:00:00").toLocaleDateString(loc,{weekday:"long",day:"numeric",month:"long",year:"numeric"});}catch(e){return d;}}
 function edLabel(e,l){return l==="zh"?`第 ${String(e.number).padStart(3,"0")} 期`:`${T[l].ed} ${String(e.number).padStart(3,"0")}`;}
 
+const AX={
+pt:{do:"O que fazer agora",f:"Quatro forças sobre o eixo hoje",fs:"Cada notícia entra por um motivo: muda custo, prazo, demanda ou regra.",t:{up:"Impulsiona",ease:"Facilita",cost:"Encarece",stop:"Impede"},you:"Para você: ",ch:"Onde está a oportunidade",ri:"Onde está o risco",c1:"Vai comprar da China ou vender na América Latina?",c2:"Definimos em que país entrar, com qual parceiro e a que custo.",c3:"Pedir uma conversa inicial",rad:"Os dois radares do dia, em detalhe",src:"Fontes da análise do eixo"},
+es:{do:"Qué hacer ahora",f:"Cuatro fuerzas sobre el eje hoy",fs:"Cada noticia entra por un motivo: cambia costo, plazo, demanda o regla.",t:{up:"Impulsa",ease:"Facilita",cost:"Encarece",stop:"Impide"},you:"Para usted: ",ch:"Dónde está la oportunidad",ri:"Dónde está el riesgo",c1:"¿Va a comprar en China o vender en América Latina?",c2:"Definimos en qué país entrar, con qué socio y a qué costo.",c3:"Solicitar una conversación inicial",rad:"Los dos radares del día, en detalle",src:"Fuentes del análisis del eje"},
+en:{do:"What to do now",f:"Four forces on the corridor today",fs:"Every story is here for one reason: it changes cost, timing, demand or rules.",t:{up:"Boosts",ease:"Eases",cost:"Raises cost",stop:"Blocks"},you:"For you: ",ch:"Where the opportunity is",ri:"Where the risk is",c1:"Buying from China or selling in Latin America?",c2:"We define which country to enter, with which partner and at what cost.",c3:"Request an introductory call",rad:"Today's two radars, in detail",src:"Sources for the corridor analysis"},
+zh:{do:"现在该做什么",f:"今日影响走廊的四股力量",fs:"每条新闻入选只有一个理由：它改变成本、时效、需求或规则。",t:{up:"推动",ease:"便利",cost:"推高成本",stop:"阻碍"},you:"对您意味着：",ch:"机会在哪里",ri:"风险在哪里",c1:"从中国采购，还是在拉美销售？",c2:"我们为您明确进入哪个国家、选择哪个合作伙伴、成本是多少。",c3:"预约初步沟通",rad:"今日两大雷达详情",src:"走廊分析信息来源"}};
+const AXC={up:"#5BBF83",ease:"#4FB3B5",cost:"#F0905A",stop:"#F0627A"}, LOC={pt:"pt-BR",es:"es-CL",en:"en-GB",zh:"zh-CN"};
+let axRO=null;
+function axSec(cls){const s=el("section","ax-s "+cls), i=el("div","in"); s.append(i); $("axis").append(s); return i;}
+function axis(ed){
+  const box=$("axis"); box.innerHTML=""; if(axRO){axRO.disconnect();axRO=null;}
+  const A=ed.axis, c=A&&(A[lang]||A.pt), on=!!(c&&c.lead); document.body.classList.toggle("ax",on); if(!on) return;
+  const x=AX[lang], arr=v=>Array.isArray(v)?v:[];
+  {const i=axSec("ax-lead"), d=el("div"); d.append(el("h1",null,c.lead.title),el("p",null,c.lead.text));
+   if(c.lead.do){const o=el("div","ax-do"); o.append(el("h3",null,x.do),el("p",null,c.lead.do)); d.append(o);} i.append(d);
+   const st=arr(c.lead.steps); if(st.length>1){const f=el("figure"); f.style.margin=0; const g=el("div","ax-steps"); const mx=Math.max(...st.map(q=>+q.num||0))||1;
+     st.forEach(q=>{const b=el("div"), bar=el("i"); bar.style.height=Math.max(0,(+q.num||0)/mx*66)+"%"; b.append(el("strong",null,q.value),bar,el("small",null,q.label)); g.append(b);});
+     f.append(g); if(c.lead.caption) f.append(el("figcaption","cap",c.lead.caption)); i.append(f);} else i.classList.add("solo");}
+  const fo=arr(c.forces).filter(q=>AXC[q.type]);
+  if(fo.length){const i=axSec("ax-f"); i.append(el("h2",null,x.f),el("p",null,x.fs)); const g=el("div","ax-sig");
+   fo.forEach(q=>{const a=el("article"), t=el("span","tag",x.t[q.type]); t.style.background=AXC[q.type]; a.append(t,el("h3",null,q.title),el("p",null,q.text)); if(q.you)a.append(el("p","m",x.you+q.you)); g.append(a);}); i.append(g);}
+  const F=arr(A.freight&&A.freight.points);
+  if(c.freight&&F.length>1){const i=axSec("ax-fr"), d=el("div"), last=F[F.length-1]; d.append(el("h2",null,c.freight.title),el("p","big num","US$ "+last[1].toLocaleString(LOC[lang])));
+   arr(c.freight.text).forEach(q=>d.append(el("p",null,q))); i.append(d);
+   const f=el("figure"); f.style.margin=0; const g=document.createElementNS("http://www.w3.org/2000/svg","svg"); g.setAttribute("role","img");
+   const dd=q=>new Date(q+"T12:00:00").toLocaleDateString(LOC[lang],{day:"numeric",month:"short"}).replace(".","").replace(" de "," ");
+   g.setAttribute("aria-label",c.freight.title+": "+F.map(q=>dd(q[0])+" US$ "+q[1]).join(", ")); f.append(g); if(c.freight.caption)f.append(el("figcaption","cap",c.freight.caption)); i.append(f);
+   const top=Math.max(...F.map(q=>q[1]))*1.06, n=F.length-1;
+   const draw=()=>{const W=g.clientWidth,H=280,l=30,r=34,X=k=>l+k*(W-l-r)/n,Y=v=>H-40-(v/top)*(H-80), P=F.map((q,k)=>X(k)+","+Y(q[1])).join(" ");
+    g.innerHTML=`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="#2A4164"/><polygon points="${X(0)},${Y(0)} ${P} ${X(n)},${Y(0)}" fill="#F0905A" opacity=".16"/><polyline points="${P}" fill="none" stroke="#F0905A" stroke-width="4" stroke-linejoin="round"/>`+
+    F.map((q,k)=>`<circle cx="${X(k)}" cy="${Y(q[1])}" r="6" fill="#F0905A"/><text x="${X(k)}" y="${Y(q[1])-15}" text-anchor="middle">${q[1].toLocaleString(LOC[lang])}</text><text class="d" x="${X(k)}" y="${H-12}" text-anchor="middle">${dd(q[0])}</text>`).join("");};
+   axRO=new ResizeObserver(draw); axRO.observe(g);}
+  if(c.market){const m=c.market, i=axSec("ax-m"); i.append(el("h2",null,m.title)); if(m.text)i.append(el("p",null,m.text));
+   const it=arr(m.items); if(it.length){const g=el("div","ax-mk"), mx=Math.max(...it.flatMap(q=>arr(q.bars).map(b=>+b.num||0)))||1;
+    it.forEach(q=>{const col=q.dir==="down"?AXC.stop:AXC.up, d=el("div"), v=el("p","v",q.change); v.style.color=col; d.append(el("h3",null,q.name),v);
+     arr(q.bars).forEach((b,k,z)=>{const w=el("div","ax-bar"), t=el("div"), bar=el("i"); bar.style.background=k===z.length-1?col:"#5F7898"; bar.style.width=(+b.num||0)/mx*62+"%"; t.append(bar,el("span",null,b.value)); w.append(el("span",null,b.label),t); d.append(w);}); g.append(d);}); i.append(g);}
+   if(m.note)i.append(el("p","cap",m.note));
+   if(m.chance||m.risk){const o=el("div","ax-op"); [[x.ch,m.chance],[x.ri,m.risk]].forEach(([h,t])=>{if(t){const d=el("div"); d.append(el("h3",null,h),el("p",null,t)); o.append(d);}}); i.append(o);}}
+  {const i=axSec("ax-cta"), d=el("div"), a=el("a",null,x.c3); d.append(el("h2",null,x.c1),el("p",null,x.c2)); a.href="consultoria?lang="+lang; i.append(d,a);}
+  const S=arr(ed.sources).filter(q=>q.radar==="axis"&&/^https?:/.test(q.url));
+  if(S.length){const d=el("details"); d.style.marginTop="24px"; d.append(el("summary",null,`${x.src} (${S.length})`)); const ol=el("ol"); S.forEach(q=>{const li=el("li"), a=el("a",null,q.title); a.href=q.url; a.target="_blank"; a.rel="noopener"; li.append(a); ol.append(li);}); d.append(ol); box.append(d);}
+  box.append(el("h2","ax-rad",x.rad));
+}
 function render(){
   const t=T[lang]; document.documentElement.lang=lang==="zh"?"zh-CN":lang;
   document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
@@ -221,7 +313,8 @@ function render(){
   const pick=$("pick"); pick.innerHTML="";
   DATA.editions.forEach((e,i)=>{const o=el("option",null,`${e.date} · ${edLabel(e,lang)}`); o.value=i; if(i===idx)o.selected=true; pick.append(o);});
 
-  const strip=$("strip"); strip.innerHTML="";
+  try{axis(ed);}catch(e){$("axis").innerHTML="";document.body.classList.remove("ax");}
+  const strip=$("strip"); strip.innerHTML=""; strip.style.gridTemplateColumns=ORDER.filter(k=>ed.radars[k]).length===2&&innerWidth>520?"repeat(2,minmax(0,1fr))":"";
   ORDER.forEach(k=>{const r=ed.radars[k]; if(!r)return; const lv=r.level, c=`var(--r${lv})`;
     const a=el("a","gauge"); a.href="#"+k;
     a.append(el("span","g-name",t.r[k]));
@@ -241,7 +334,7 @@ function render(){
     if(ed.videos&&ed.videos[k]){const id=ed.videos[k]; const f=el("figure","yt");
       const fr=document.createElement("iframe"); fr.src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0&playsinline=1";
       fr.title=t.r[k]+" · video"; fr.loading="lazy"; fr.allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"; fr.allowFullscreen=true; fr.referrerPolicy="strict-origin-when-cross-origin";
-      f.append(fr); const cap=el("figcaption","yt-cap"); const sub=el("a","btn",t.sub); sub.href="https://www.youtube.com/@IgorIdasEVindas?sub_confirmation=1"; sub.target="_blank"; sub.rel="noopener";
+      f.append(fr); const cap=el("figcaption","yt-cap"); const sub=el("a","btn",t.sub); sub.href="https://www.youtube.com/@GlobalTendencies?sub_confirmation=1"; sub.target="_blank"; sub.rel="noopener";
       const yt=el("a","btn ghost",t.yt); yt.href="https://www.youtube.com/shorts/"+id; yt.target="_blank"; yt.rel="noopener"; cap.append(sub,yt); f.append(cap); s.append(f);}
     {const p=el("p","r-cta"); const a=el("a",null,WHAT[lang].cta[k]); a.href="consultoria?lang="+lang; p.append(a); s.append(p);}
     const src=(ed.sources||[]).filter(x=>x.radar===k);
