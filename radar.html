@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Radar diario de riesgos globales en 1 minuto: geopolítica, salud global y logística/energía, con impacto en América Latina. PT · ES · EN · 中文.">
+<meta name="description" content="Radar diario de riesgos globales en 1 minuto: geopolítica, comercio y logística/energía en el eje China–América Latina. PT · ES · EN · 中文.">
 <link rel="canonical" href="https://globaltendencies.app/radar.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Global Tendencies · Radar diario de riesgos">
-<meta property="og:description" content="Geopolítica, salud global y logística en 1 minuto, con impacto en LATAM.">
+<meta property="og:description" content="Geopolítica, comercio y logística en 1 minuto: eje China–América Latina.">
 <meta property="og:url" content="https://globaltendencies.app/">
 <meta property="og:image" content="https://globaltendencies.app/icons/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -220,25 +220,25 @@ const T={
   lv:["","Baixo","Moderado","Alto","Crítico"],risk:"Risco",short:"Curto prazo",medium:"Médio prazo",
   act:{geo:"O que monitorar",health:"Como se precaver",logistics:"O que monitorar"},sec:"Setores expostos",src:"Fontes",
   load:"Carregando edição…",err:"Não foi possível carregar as edições. Recarregue a página.",
-  disc:"Conteúdo informativo de inteligência de risco, elaborado a partir de fontes públicas citadas em cada radar. Não constitui recomendação de investimento nem orientação médica."},
+  disc:"Conteúdo informativo de inteligência de risco, elaborado a partir de fontes públicas citadas em cada radar. Não constitui recomendação de investimento."},
  es:{tag:"Inteligencia de riesgo diaria · Corredor China–América Latina",ed:"Edición",arch:"Archivo",tz:"Santiago · UTC−3",
   r:{geo:"Radar Geopolítico",health:"Radar de Salud Global",logistics:"Radar Logística y Energía"},
   lv:["","Bajo","Moderado","Alto","Crítico"],risk:"Riesgo",short:"Corto plazo",medium:"Mediano plazo",
   act:{geo:"Qué monitorear",health:"Cómo prevenir",logistics:"Qué monitorear"},sec:"Sectores expuestos",src:"Fuentes",
   load:"Cargando edición…",err:"No se pudieron cargar las ediciones. Recargue la página.",
-  disc:"Contenido informativo de inteligencia de riesgo, elaborado a partir de fuentes públicas citadas en cada radar. No constituye recomendación de inversión ni orientación médica."},
+  disc:"Contenido informativo de inteligencia de riesgo, elaborado a partir de fuentes públicas citadas en cada radar. No constituye recomendación de inversión."},
  en:{tag:"Daily risk intelligence · China–Latin America corridor",ed:"Edition",arch:"Archive",tz:"Santiago · UTC−3",
   r:{geo:"Geopolitical Radar",health:"Global Health Radar",logistics:"Logistics & Energy Radar"},
   lv:["","Low","Moderate","High","Critical"],risk:"Risk",short:"Short term",medium:"Medium term",
   act:{geo:"What to watch",health:"How to protect yourself",logistics:"What to watch"},sec:"Exposed sectors",src:"Sources",
   load:"Loading edition…",err:"Editions could not be loaded. Reload the page.",
-  disc:"Informational risk-intelligence content built from the public sources cited in each radar. It is not investment advice or medical guidance."},
+  disc:"Informational risk-intelligence content built from the public sources cited in each radar. It is not investment advice."},
  zh:{tag:"每日风险情报 · 中国–拉丁美洲走廊",ed:"第",arch:"往期",tz:"圣地亚哥 · UTC−3",
   r:{geo:"地缘政治雷达",health:"全球健康雷达",logistics:"物流与能源雷达"},
   lv:["","低","中","高","极高"],risk:"风险",short:"短期",medium:"中期",
   act:{geo:"关注要点",health:"防护建议",logistics:"关注要点"},sec:"受影响行业",src:"信息来源",
   load:"正在加载…",err:"无法加载内容，请刷新页面。",
-  disc:"本内容为基于各雷达所引用公开来源的风险情报信息，不构成投资建议或医疗建议。"}
+  disc:"本内容为基于各雷达所引用公开来源的风险情报信息，不构成投资建议。"}
 };
 for(const k in ADD) Object.assign(T[k],ADD[k]);
 const SUB={pt:["Inscrever-se no canal","Abrir no YouTube"],es:["Suscribirse al canal","Abrir en YouTube"],en:["Subscribe to the channel","Open on YouTube"],zh:["订阅频道","在 YouTube 打开"]};
@@ -247,7 +247,7 @@ const WHAT={pt:{k:"O que fazemos",t:"Inteligência antes da operação: custo po
 es:{k:"Qué hacemos",t:"Inteligencia antes de la operación: costo puesto, entrada al mercado y rutas China–América Latina. Consultoría boutique, un cliente a la vez.",b:"Conozca la consultoría →",cta:{geo:"¿Este escenario afecta su negocio en América Latina? Hablemos →",health:"¿Necesita evaluar el impacto en su operación o sus embarques? Hablemos →",logistics:"¿Cómo afecta esto el costo de sus embarques? Hablemos →"}},
 en:{k:"What we do",t:"Intelligence before the operation: landed cost, market entry and China–Latin America routes. Boutique consultancy, one client at a time.",b:"Explore our consulting →",cta:{geo:"Does this scenario affect your business in Latin America? Let's talk →",health:"Need to assess the impact on your operation or shipments? Let's talk →",logistics:"How does this affect the cost of your shipments? Let's talk →"}},
 zh:{k:"我们做什么",t:"行动之前，先掌握情报：落地成本、市场进入及中国—拉美航线。精品咨询，同一时间只服务一位客户。",b:"了解咨询服务 →",cta:{geo:"这一局势是否影响您在拉丁美洲的业务？欢迎联系我们 →",health:"需要评估对您的运营或货运的影响？欢迎联系我们 →",logistics:"这会如何影响您的货运成本？欢迎联系我们 →"}}};
-const ORDER=["geo","health","logistics"];
+const ORDER=["geo","logistics"];
 let DATA=null, lang="en", idx=0;
 // Idioma: escolha salva > idioma do aparelho (pt/es/zh) > ingles
 (function(){const L=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"]);

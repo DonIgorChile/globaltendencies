@@ -1,7 +1,7 @@
 {
  "name": "Global Tendencies",
  "short_name": "Global Tendencies",
- "description": "Radar diario de riesgos globales en 1 minuto: geopolítica, salud global y logística/energía, con impacto en América Latina. PT · ES · EN · 中文.",
+ "description": "Radar diario de riesgos globales en 1 minuto: geopolítica, comercio y logística/energía, con impacto en América Latina. PT · ES · EN · 中文.",
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
