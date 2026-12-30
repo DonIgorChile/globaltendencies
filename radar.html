@@ -216,25 +216,25 @@ const ADD={"pt": {"inst": "Adicionar à tela inicial", "share": "Compartilhar", 
 const GL={"Brent": ["petróleo de referência internacional (Mar do Norte)", "petróleo de referencia internacional (Mar del Norte)", "international benchmark crude oil (North Sea)", "国际基准原油（北海）"], "WTI": ["petróleo de referência dos EUA", "petróleo de referencia de EE.UU.", "US benchmark crude oil", "美国基准原油"], "BAF": ["taxa extra cobrada no frete pelo custo do combustível do navio", "recargo en el flete por el costo del combustible del buque", "fuel surcharge added to sea freight", "燃油附加费"], "GRI": ["aumento geral de tarifa anunciado pelas navieras", "alza general de tarifa anunciada por las navieras", "general rate increase announced by shipping lines", "船公司宣布的整体涨价"], "TEU": ["contêiner de 20 pés (medida padrão)", "contenedor de 20 pies (medida estándar)", "20-foot container (standard unit)", "20英尺标准集装箱"], "FEU": ["contêiner de 40 pés", "contenedor de 40 pies", "40-foot container", "40英尺集装箱"], "WCI": ["índice Drewry de preço do frete de contêiner", "índice Drewry del precio del flete de contenedores", "Drewry index of container freight prices", "德鲁里集装箱运价指数"], "VLSFO": ["combustível de navio com baixo enxofre", "combustible de buque con bajo azufre", "very-low-sulphur ship fuel", "低硫船用燃料"], "MGO": ["diesel marítimo", "diésel marino", "marine gasoil", "船用柴油"], "UKMTO": ["centro britânico que registra ataques a navios", "centro británico que registra ataques a buques", "UK centre that logs attacks on ships", "英国海事贸易行动办公室"], "OMS": ["Organização Mundial da Saúde", "Organización Mundial de la Salud", "World Health Organization (WHO)", "世界卫生组织"], "OPS": ["Organização Pan-Americana da Saúde", "Organización Panamericana de la Salud", "Pan American Health Organization (PAHO)", "泛美卫生组织"], "ECDC": ["Centro Europeu de Prevenção e Controle de Doenças", "Centro Europeo para la Prevención y Control de Enfermedades", "European Centre for Disease Prevention and Control", "欧洲疾病预防控制中心"], "CDC": ["Centros de Controle de Doenças dos EUA", "Centros para el Control de Enfermedades de EE.UU.", "US Centers for Disease Control", "美国疾控中心"], "CNY": ["yuan chinês (moeda)", "yuan chino (moneda)", "Chinese yuan", "人民币"], "ECSA": ["costa leste da América do Sul", "costa este de Sudamérica", "East Coast South America", "南美东海岸"], "WCSA": ["costa oeste da América do Sul", "costa oeste de Sudamérica", "West Coast South America", "南美西海岸"]};
 const T={
  pt:{tag:"Inteligência de risco diária · Corredor China–América Latina",ed:"Edição",arch:"Arquivo",tz:"Santiago · UTC−3",
-  r:{geo:"Radar Geopolítico",health:"Radar de Saúde Global",logistics:"Radar Logística & Energia"},
+  r:{geo:"Radar Geopolítico",health:"Radar de Saúde Global",logistics:"Radar Logística & Energia",logi:"Radar Logística",energy:"Radar Energia"},
   lv:["","Baixo","Moderado","Alto","Crítico"],risk:"Risco",short:"Curto prazo",medium:"Médio prazo",
   act:{geo:"O que monitorar",health:"Como se precaver",logistics:"O que monitorar"},sec:"Setores expostos",src:"Fontes",
   load:"Carregando edição…",err:"Não foi possível carregar as edições. Recarregue a página.",
   disc:"Conteúdo informativo de inteligência de risco, elaborado a partir de fontes públicas citadas em cada radar. Não constitui recomendação de investimento."},
  es:{tag:"Inteligencia de riesgo diaria · Corredor China–América Latina",ed:"Edición",arch:"Archivo",tz:"Santiago · UTC−3",
-  r:{geo:"Radar Geopolítico",health:"Radar de Salud Global",logistics:"Radar Logística y Energía"},
+  r:{geo:"Radar Geopolítico",health:"Radar de Salud Global",logistics:"Radar Logística y Energía",logi:"Radar Logística",energy:"Radar Energía"},
   lv:["","Bajo","Moderado","Alto","Crítico"],risk:"Riesgo",short:"Corto plazo",medium:"Mediano plazo",
   act:{geo:"Qué monitorear",health:"Cómo prevenir",logistics:"Qué monitorear"},sec:"Sectores expuestos",src:"Fuentes",
   load:"Cargando edición…",err:"No se pudieron cargar las ediciones. Recargue la página.",
   disc:"Contenido informativo de inteligencia de riesgo, elaborado a partir de fuentes públicas citadas en cada radar. No constituye recomendación de inversión."},
  en:{tag:"Daily risk intelligence · China–Latin America corridor",ed:"Edition",arch:"Archive",tz:"Santiago · UTC−3",
-  r:{geo:"Geopolitical Radar",health:"Global Health Radar",logistics:"Logistics & Energy Radar"},
+  r:{geo:"Geopolitical Radar",health:"Global Health Radar",logistics:"Logistics & Energy Radar",logi:"Logistics Radar",energy:"Energy Radar"},
   lv:["","Low","Moderate","High","Critical"],risk:"Risk",short:"Short term",medium:"Medium term",
   act:{geo:"What to watch",health:"How to protect yourself",logistics:"What to watch"},sec:"Exposed sectors",src:"Sources",
   load:"Loading edition…",err:"Editions could not be loaded. Reload the page.",
   disc:"Informational risk-intelligence content built from the public sources cited in each radar. It is not investment advice."},
  zh:{tag:"每日风险情报 · 中国–拉丁美洲走廊",ed:"第",arch:"往期",tz:"圣地亚哥 · UTC−3",
-  r:{geo:"地缘政治雷达",health:"全球健康雷达",logistics:"物流与能源雷达"},
+  r:{geo:"地缘政治雷达",health:"全球健康雷达",logistics:"物流与能源雷达",logi:"物流雷达",energy:"能源雷达"},
   lv:["","低","中","高","极高"],risk:"风险",short:"短期",medium:"中期",
   act:{geo:"关注要点",health:"防护建议",logistics:"关注要点"},sec:"受影响行业",src:"信息来源",
   load:"正在加载…",err:"无法加载内容，请刷新页面。",
@@ -247,7 +247,9 @@ const WHAT={pt:{k:"O que fazemos",t:"Inteligência antes da operação: custo po
 es:{k:"Qué hacemos",t:"Inteligencia antes de la operación: costo puesto, entrada al mercado y rutas China–América Latina. Consultoría boutique, un cliente a la vez.",b:"Conozca la consultoría →",cta:{geo:"¿Este escenario afecta su negocio en América Latina? Hablemos →",health:"¿Necesita evaluar el impacto en su operación o sus embarques? Hablemos →",logistics:"¿Cómo afecta esto el costo de sus embarques? Hablemos →"}},
 en:{k:"What we do",t:"Intelligence before the operation: landed cost, market entry and China–Latin America routes. Boutique consultancy, one client at a time.",b:"Explore our consulting →",cta:{geo:"Does this scenario affect your business in Latin America? Let's talk →",health:"Need to assess the impact on your operation or shipments? Let's talk →",logistics:"How does this affect the cost of your shipments? Let's talk →"}},
 zh:{k:"我们做什么",t:"行动之前，先掌握情报：落地成本、市场进入及中国—拉美航线。精品咨询，同一时间只服务一位客户。",b:"了解咨询服务 →",cta:{geo:"这一局势是否影响您在拉丁美洲的业务？欢迎联系我们 →",health:"需要评估对您的运营或货运的影响？欢迎联系我们 →",logistics:"这会如何影响您的货运成本？欢迎联系我们 →"}}};
-const ORDER=["geo","logistics"];
+const ORDER=["geo","logistics","energy"];
+// editions before 30/12/2026 carry energy inside "logistics", so that radar keeps its old name
+const RN=(t,ed,k)=>k==="logistics"&&ed.radars.energy?t.r.logi:t.r[k];
 let DATA=null, lang="en", idx=0;
 // Idioma: escolha salva > idioma do aparelho (pt/es/zh) > ingles
 (function(){const L=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"]);
@@ -317,26 +319,26 @@ function render(){
   const strip=$("strip"); strip.innerHTML=""; strip.style.gridTemplateColumns=ORDER.filter(k=>ed.radars[k]).length===2&&innerWidth>520?"repeat(2,minmax(0,1fr))":"";
   ORDER.forEach(k=>{const r=ed.radars[k]; if(!r)return; const lv=r.level, c=`var(--r${lv})`;
     const a=el("a","gauge"); a.href="#"+k;
-    a.append(el("span","g-name",t.r[k]));
+    a.append(el("span","g-name",RN(t,ed,k)));
     const bars=el("span","bars"); for(let i=1;i<=4;i++){const x=el("i"); if(i<=lv)x.style.background=c; bars.append(x);} a.append(bars);
     a.append(el("span","g-level",`${t.risk}: ${t.lv[lv]}`)); strip.append(a);});
 
   const main=$("main"); main.innerHTML="";
   ORDER.forEach(k=>{const r=ed.radars[k]; if(!r)return; const c=r[lang]||r.pt;
     const s=el("section","radar"); s.id=k; s.style.setProperty("--lv",`var(--r${r.level})`);
-    const h=el("div","r-head"); h.append(el("span","r-kicker",t.r[k]),el("span","chip",`${t.risk}: ${t.lv[r.level]}`)); s.append(h);
+    const h=el("div","r-head"); h.append(el("span","r-kicker",RN(t,ed,k)),el("span","chip",`${t.risk}: ${t.lv[r.level]}`)); s.append(h);
     s.append(el("h2",null,c.title));
     const ul=el("ul","facts"); c.bullets.forEach(x=>ul.append(el("li",null,x))); s.append(ul);
     const hz=el("div","horizons");
     [[t.short,c.short],[t.medium,c.medium]].forEach(([l,v])=>{const d=el("div","h"); d.append(el("p","h-label",l),el("p",null,v)); hz.append(d);}); s.append(hz);
-    const ac=el("div","action"); ac.append(el("p","h-label",t.act[k]),el("p",null,c.action)); s.append(ac);
+    const ac=el("div","action"); ac.append(el("p","h-label",(t.act[k]||t.act.logistics)),el("p",null,c.action)); s.append(ac);
     const se=el("div","sectors"); se.append(el("span","lbl",t.sec)); c.sectors.forEach(x=>se.append(el("span","s",x))); s.append(se);
     if(ed.videos&&ed.videos[k]){const id=ed.videos[k]; const f=el("figure","yt");
       const fr=document.createElement("iframe"); fr.src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0&playsinline=1";
-      fr.title=t.r[k]+" · video"; fr.loading="lazy"; fr.allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"; fr.allowFullscreen=true; fr.referrerPolicy="strict-origin-when-cross-origin";
+      fr.title=RN(t,ed,k)+" · video"; fr.loading="lazy"; fr.allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"; fr.allowFullscreen=true; fr.referrerPolicy="strict-origin-when-cross-origin";
       f.append(fr); const cap=el("figcaption","yt-cap"); const sub=el("a","btn",t.sub); sub.href="https://www.youtube.com/@GlobalTendencies?sub_confirmation=1"; sub.target="_blank"; sub.rel="noopener";
       const yt=el("a","btn ghost",t.yt); yt.href="https://www.youtube.com/shorts/"+id; yt.target="_blank"; yt.rel="noopener"; cap.append(sub,yt); f.append(cap); s.append(f);}
-    {const p=el("p","r-cta"); const a=el("a",null,WHAT[lang].cta[k]); a.href="consultoria?lang="+lang; p.append(a); s.append(p);}
+    {const p=el("p","r-cta"); const a=el("a",null,(WHAT[lang].cta[k]||WHAT[lang].cta.logistics)); a.href="consultoria?lang="+lang; p.append(a); s.append(p);}
     const src=(ed.sources||[]).filter(x=>x.radar===k);
     if(src.length){const d=el("details"); d.append(el("summary",null,`${t.src} (${src.length})`)); const ol=el("ol");
       src.forEach(x=>{const li=el("li"); const a=el("a",null,x.title); a.href=x.url; a.target="_blank"; a.rel="noopener"; li.append(a); ol.append(li);}); d.append(ol); s.append(d);}
