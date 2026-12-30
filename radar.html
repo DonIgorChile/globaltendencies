@@ -280,15 +280,15 @@ function axis(ed){
   if(fo.length){const i=axSec("ax-f"); i.append(el("h2",null,x.f),el("p",null,x.fs)); const g=el("div","ax-sig");
    fo.forEach(q=>{const a=el("article"), t=el("span","tag",x.t[q.type]); t.style.background=AXC[q.type]; a.append(t,el("h3",null,q.title),el("p",null,q.text)); if(q.you)a.append(el("p","m",x.you+q.you)); g.append(a);}); i.append(g);}
   const F=arr(A.freight&&A.freight.points);
-  if(c.freight&&F.length>1){const i=axSec("ax-fr"), d=el("div"), last=F[F.length-1]; d.append(el("h2",null,c.freight.title),el("p","big num","US$ "+last[1].toLocaleString(LOC[lang])));
+  if(c.freight&&F.length>1){const i=axSec("ax-fr"), d=el("div"), last=F[F.length-1], ix=A.freight.unit==="index"; d.append(el("h2",null,c.freight.title),el("p","big num",ix?(c.freight.trend||""):"US$ "+last[1].toLocaleString(LOC[lang])));
    arr(c.freight.text).forEach(q=>d.append(el("p",null,q))); i.append(d);
    const f=el("figure"); f.style.margin=0; const g=document.createElementNS("http://www.w3.org/2000/svg","svg"); g.setAttribute("role","img");
-   const dd=q=>new Date(q+"T12:00:00").toLocaleDateString(LOC[lang],{day:"numeric",month:"short"}).replace(".","").replace(" de "," ");
-   g.setAttribute("aria-label",c.freight.title+": "+F.map(q=>dd(q[0])+" US$ "+q[1]).join(", ")); f.append(g); if(c.freight.caption)f.append(el("figcaption","cap",c.freight.caption)); i.append(f);
+   const dd=q=>new Date(q+"T12:00:00").toLocaleDateString(LOC[lang],ix?{month:"short",year:"2-digit"}:{day:"numeric",month:"short"}).replace(".","").replace(" de "," ");
+   g.setAttribute("aria-label",ix?c.freight.title+": "+(c.freight.trend||""):c.freight.title+": "+F.map(q=>dd(q[0])+" US$ "+q[1]).join(", ")); f.append(g); if(c.freight.caption)f.append(el("figcaption","cap",c.freight.caption)); i.append(f);
    const top=Math.max(...F.map(q=>q[1]))*1.06, n=F.length-1;
    const draw=()=>{const W=g.clientWidth,H=280,l=30,r=34,X=k=>l+k*(W-l-r)/n,Y=v=>H-40-(v/top)*(H-80), P=F.map((q,k)=>X(k)+","+Y(q[1])).join(" ");
     g.innerHTML=`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="#2A4164"/><polygon points="${X(0)},${Y(0)} ${P} ${X(n)},${Y(0)}" fill="#F0905A" opacity=".16"/><polyline points="${P}" fill="none" stroke="#F0905A" stroke-width="4" stroke-linejoin="round"/>`+
-    F.map((q,k)=>`<circle cx="${X(k)}" cy="${Y(q[1])}" r="6" fill="#F0905A"/><text x="${X(k)}" y="${Y(q[1])-15}" text-anchor="middle">${q[1].toLocaleString(LOC[lang])}</text><text class="d" x="${X(k)}" y="${H-12}" text-anchor="middle">${dd(q[0])}</text>`).join("");};
+    F.map((q,k)=>`<circle cx="${X(k)}" cy="${Y(q[1])}" r="${ix?4:6}" fill="#F0905A"/>${ix?"":`<text x="${X(k)}" y="${Y(q[1])-15}" text-anchor="middle">${q[1].toLocaleString(LOC[lang])}</text>`}${ix&&k%4&&k!==n?"":`<text class="d" x="${X(k)}" y="${H-12}" text-anchor="middle">${dd(q[0])}</text>`}`).join("");};
    axRO=new ResizeObserver(draw); axRO.observe(g);}
   if(c.market){const m=c.market, i=axSec("ax-m"); i.append(el("h2",null,m.title)); if(m.text)i.append(el("p",null,m.text));
    const it=arr(m.items); if(it.length){const g=el("div","ax-mk"), mx=Math.max(...it.flatMap(q=>arr(q.bars).map(b=>+b.num||0)))||1;
