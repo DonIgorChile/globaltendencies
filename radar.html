@@ -158,7 +158,7 @@ body.ax #strip,body.ax #what,body.ax .r-cta{display:none}
 .ax-mk h3{font-size:22px;margin:0 0 4px}.ax-mk .v{font:800 44px/1 var(--display);font-stretch:80%;margin:0 0 14px}
 .ax-bar{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px;font:600 15px var(--display)}
 .ax-bar div{display:flex;align-items:center;gap:10px;white-space:nowrap}
-.ax-bar i{height:34px;border-radius:3px;flex:0 1 auto}
+.ax-bar i{height:34px;border-radius:3px;flex:0 1 auto}.ax-bar div span{flex:none}
 .ax-op{margin-top:30px;border-top:3px solid #F2C15B;padding-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 44px}
 .ax-op h3{font-size:20px;margin:0 0 6px}
 .ax-cta{background:#F2C15B;color:#0A1424;padding-block:40px}
@@ -167,6 +167,7 @@ body.ax #strip,body.ax #what,body.ax .r-cta{display:none}
 .ax-cta a{background:#0A1424;color:#fff;text-decoration:none;font:700 17px var(--display);padding:14px 22px;border-radius:6px}
 .ax-rad{margin:44px 0 0}
 @media(max-width:780px){.ax-lead .in,.ax-fr .in{grid-template-columns:minmax(0,1fr);gap:28px}.ax-steps{height:230px}}
+@media(max-width:480px){.ax-fr .big{font-size:42px;overflow-wrap:anywhere}}
 @media(max-width:700px){.ax-sig,.ax-mk,.ax-op{grid-template-columns:minmax(0,1fr)}.ax-mk,.ax-op{gap:26px}}
 </style>
 </head>
@@ -262,10 +263,10 @@ function fmtDate(d,l){const loc={pt:"pt-BR",es:"es-CL",en:"en-GB",zh:"zh-CN"}[l]
 function edLabel(e,l){return l==="zh"?`第 ${String(e.number).padStart(3,"0")} 期`:`${T[l].ed} ${String(e.number).padStart(3,"0")}`;}
 
 const AX={
-pt:{do:"O que fazer agora",f:"Quatro forças sobre o eixo hoje",fs:"Cada notícia entra por um motivo: muda custo, prazo, demanda ou regra.",t:{up:"Impulsiona",ease:"Facilita",cost:"Encarece",stop:"Impede"},you:"Para você: ",ch:"Onde está a oportunidade",ri:"Onde está o risco",c1:"Vai comprar da China ou vender na América Latina?",c2:"Definimos em que país entrar, com qual parceiro e a que custo.",c3:"Pedir uma conversa inicial",rad:"Os dois radares do dia, em detalhe",src:"Fontes da análise do eixo"},
-es:{do:"Qué hacer ahora",f:"Cuatro fuerzas sobre el eje hoy",fs:"Cada noticia entra por un motivo: cambia costo, plazo, demanda o regla.",t:{up:"Impulsa",ease:"Facilita",cost:"Encarece",stop:"Impide"},you:"Para usted: ",ch:"Dónde está la oportunidad",ri:"Dónde está el riesgo",c1:"¿Va a comprar en China o vender en América Latina?",c2:"Definimos en qué país entrar, con qué socio y a qué costo.",c3:"Solicitar una conversación inicial",rad:"Los dos radares del día, en detalle",src:"Fuentes del análisis del eje"},
-en:{do:"What to do now",f:"Four forces on the corridor today",fs:"Every story is here for one reason: it changes cost, timing, demand or rules.",t:{up:"Boosts",ease:"Eases",cost:"Raises cost",stop:"Blocks"},you:"For you: ",ch:"Where the opportunity is",ri:"Where the risk is",c1:"Buying from China or selling in Latin America?",c2:"We define which country to enter, with which partner and at what cost.",c3:"Request an introductory call",rad:"Today's two radars, in detail",src:"Sources for the corridor analysis"},
-zh:{do:"现在该做什么",f:"今日影响走廊的四股力量",fs:"每条新闻入选只有一个理由：它改变成本、时效、需求或规则。",t:{up:"推动",ease:"便利",cost:"推高成本",stop:"阻碍"},you:"对您意味着：",ch:"机会在哪里",ri:"风险在哪里",c1:"从中国采购，还是在拉美销售？",c2:"我们为您明确进入哪个国家、选择哪个合作伙伴、成本是多少。",c3:"预约初步沟通",rad:"今日两大雷达详情",src:"走廊分析信息来源"}};
+pt:{do:"O que fazer agora",f:"Quatro forças sobre o eixo hoje",fs:"Cada notícia entra por um motivo: muda custo, prazo, demanda ou regra.",t:{up:"Impulsiona",ease:"Facilita",cost:"Encarece",stop:"Impede"},you:"Para você: ",ch:"Onde está a oportunidade",ri:"Onde está o risco",c1:"Vai comprar da China ou vender na América Latina?",c2:"Definimos em que país entrar, com qual parceiro e a que custo.",c3:"Pedir uma conversa inicial",rad:"Os radares do dia, em detalhe",src:"Fontes da análise do eixo"},
+es:{do:"Qué hacer ahora",f:"Cuatro fuerzas sobre el eje hoy",fs:"Cada noticia entra por un motivo: cambia costo, plazo, demanda o regla.",t:{up:"Impulsa",ease:"Facilita",cost:"Encarece",stop:"Impide"},you:"Para usted: ",ch:"Dónde está la oportunidad",ri:"Dónde está el riesgo",c1:"¿Va a comprar en China o vender en América Latina?",c2:"Definimos en qué país entrar, con qué socio y a qué costo.",c3:"Solicitar una conversación inicial",rad:"Los radares del día, en detalle",src:"Fuentes del análisis del eje"},
+en:{do:"What to do now",f:"Four forces on the corridor today",fs:"Every story is here for one reason: it changes cost, timing, demand or rules.",t:{up:"Boosts",ease:"Eases",cost:"Raises cost",stop:"Blocks"},you:"For you: ",ch:"Where the opportunity is",ri:"Where the risk is",c1:"Buying from China or selling in Latin America?",c2:"We define which country to enter, with which partner and at what cost.",c3:"Request an introductory call",rad:"Today's radars, in detail",src:"Sources for the corridor analysis"},
+zh:{do:"现在该做什么",f:"今日影响走廊的四股力量",fs:"每条新闻入选只有一个理由：它改变成本、时效、需求或规则。",t:{up:"推动",ease:"便利",cost:"推高成本",stop:"阻碍"},you:"对您意味着：",ch:"机会在哪里",ri:"风险在哪里",c1:"从中国采购，还是在拉美销售？",c2:"我们为您明确进入哪个国家、选择哪个合作伙伴、成本是多少。",c3:"预约初步沟通",rad:"今日雷达详情",src:"走廊分析信息来源"}};
 const AXC={up:"#5BBF83",ease:"#4FB3B5",cost:"#F0905A",stop:"#F0627A"}, LOC={pt:"pt-BR",es:"es-CL",en:"en-GB",zh:"zh-CN"};
 let axRO=null;
 function axSec(cls){const s=el("section","ax-s "+cls), i=el("div","in"); s.append(i); $("axis").append(s); return i;}
